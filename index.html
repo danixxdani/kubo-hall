@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  @keyframes livepulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+</style>
+</helmet>
+
+<div style="min-height:100vh; background:#E9E9ED; padding:44px 32px 90px; font-family:'Schibsted Grotesk',sans-serif; color:#16161a;">
+
+  <div style="max-width:1000px; margin:0 auto 52px;">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+      <span style="width:9px; height:9px; border-radius:50%; background:#97C459;"></span>
+      <span style="font:600 13px/1 'JetBrains Mono',monospace; letter-spacing:0.16em; color:#5a5a62;">HALL · CINEMA TAB · HI-FI WIREFRAMES</span>
+    </div>
+    <h1 style="font:600 38px/1.05 'Schibsted Grotesk',sans-serif; letter-spacing:-0.02em; margin:0 0 14px; max-width:720px;">Themed cinema as 24/7 channels — four ways to browse the halls</h1>
+    <p style="font:400 16px/1.6 'Schibsted Grotesk',sans-serif; color:#44444c; max-width:680px; margin:0 0 22px;">Each Hall is a continuously running curated channel — a director retrospective, a Pride Month season, a studio collection, festival winners — not a genre. This is the default view of the Cinema tab. Below are four UX metaphors for browsing what's live right now, each shown as two hi-fi options you can mix and match.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <span style="font:500 13px/1 'JetBrains Mono',monospace; color:#5a5a62; background:#fff; border:1px solid #d8d8de; padding:7px 11px; border-radius:7px;">Android · 360pt</span>
+      <span style="font:500 13px/1 'JetBrains Mono',monospace; color:#5a5a62; background:#fff; border:1px solid #d8d8de; padding:7px 11px; border-radius:7px;">Dark theme</span>
+      <span style="font:500 13px/1 'JetBrains Mono',monospace; color:#5a5a62; background:#fff; border:1px solid #d8d8de; padding:7px 11px; border-radius:7px;">Host = optional chip</span>
+      <span style="font:500 13px/1 'JetBrains Mono',monospace; color:#5a5a62; background:#fff; border:1px solid #d8d8de; padding:7px 11px; border-radius:7px;">Per-hall accent</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:20px;">
+      <span style="display:flex; align-items:center; gap:7px; font:500 13px/1 'JetBrains Mono',monospace; color:#44444c; white-space:nowrap;"><span style="width:11px; height:11px; border-radius:3px; background:#AFA9EC;"></span>Bong Joon-ho</span>
+      <span style="display:flex; align-items:center; gap:7px; font:500 13px/1 'JetBrains Mono',monospace; color:#44444c; white-space:nowrap;"><span style="width:11px; height:11px; border-radius:3px; background:#97C459;"></span>A24 Collection</span>
+      <span style="display:flex; align-items:center; gap:7px; font:500 13px/1 'JetBrains Mono',monospace; color:#44444c; white-space:nowrap;"><span style="width:11px; height:11px; border-radius:3px; background:#F0997B;"></span>Pride Month</span>
+      <span style="display:flex; align-items:center; gap:7px; font:500 13px/1 'JetBrains Mono',monospace; color:#44444c; white-space:nowrap;"><span style="width:11px; height:11px; border-radius:3px; background:#85B7EB;"></span>Cosmic Sci-Fi</span>
+      <span style="display:flex; align-items:center; gap:7px; font:500 13px/1 'JetBrains Mono',monospace; color:#44444c; white-space:nowrap;"><span style="width:11px; height:11px; border-radius:3px; background:#FAC775;"></span>Cannes Winners</span>
+    </div>
+  </div>
+
+  <div style="max-width:1000px; margin:0 auto 34px;">
+    <div style="display:inline-flex; gap:6px; background:#fff; border:1px solid #dcdce2; border-radius:15px; padding:5px;">
+      <button onClick="{{ selectBrowse }}" style="{{ browseTabStyle }}">Hall Browse · 4 screens</button>
+      <button onClick="{{ selectDetail }}" style="{{ detailTabStyle }}">Hall Detail · 3 options</button>
+      <button onClick="{{ selectLive }}" style="{{ liveTabStyle }}">Live Room · 4 options</button>
+    </div>
+  </div>
+
+  <div style="{{ browseWrapStyle }}">
+
+    <div data-screen-label="Screen 1 — Channel List">
+      <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:6px;">
+        <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#97C459;">01</span>
+        <h2 style="font:600 24px/1.1 'Schibsted Grotesk',sans-serif; letter-spacing:-0.01em; margin:0;">Channel List</h2>
+      </div>
+      <p style="font:400 14px/1.55 'Schibsted Grotesk',sans-serif; color:#55555d; margin:0; max-width:640px;">Live-TV style. Every hall is a channel you scroll past, each showing what's on air now. Best for "lean back and see what's playing."</p>
+
+      <div style="display:flex; gap:44px; flex-wrap:wrap; margin-top:28px;">
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION A · Broadcast Stack</div>
+          <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 6px;">
+              <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#fff;">9:00</span>
+              <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:15px;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 18px 12px;">
+              <h1 style="font:600 27px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0; letter-spacing:-0.01em;">Cinema</h1>
+              <div style="width:38px; height:38px; border-radius:50%; background:#1a1a1f; display:flex; align-items:center; justify-content:center;"><i class="ti ti-search" style="font-size:18px; color:#fff;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; gap:22px; padding:0 18px; border-bottom:1px solid #1f1f23;">
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Tudo</span>
+              <span style="font:500 14px/1 'Schibsted Grotesk',sans-serif; color:#fff; padding-bottom:13px; border-bottom:2px solid #97C459; margin-bottom:-1px;">Oficial</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Festival</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Criador</span>
+            </div>
+
+            <div style="padding:14px 16px 4px; display:flex; flex-direction:column; gap:14px;">
+
+              <div style="background:#141418; border-radius:16px; overflow:hidden; border:1px solid #26262a;">
+                <div style="padding:11px 13px; display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:7px;"><span style="width:8px; height:8px; border-radius:50%; background:#AFA9EC;"></span><span style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.1em; color:#AFA9EC; white-space:nowrap;">Bong Joon-ho</span></div>
+                  <div style="display:flex; align-items:center; gap:8px;"><span style="display:flex; align-items:center; gap:4px; background:#4A1B0C; color:#F0997B; font:600 11px/1 'JetBrains Mono',monospace; padding:4px 7px; border-radius:5px;"><span style="width:5px; height:5px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span><span style="font:500 12px/1 'JetBrains Mono',monospace; color:#b8b8bc; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:12px;" aria-hidden="true"></i>2.1k</span></div>
+                </div>
+                <div style="height:176px; position:relative; background:#1c2620; display:flex; align-items:flex-end; padding:14px; overflow:hidden;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px); pointer-events:none;"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(130% 90% at 82% 6%, rgba(175,169,236,0.22), transparent 58%);"></div>
+                  <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.62), transparent 56%);"></div>
+                  <span style="position:absolute; top:12px; left:13px; font:500 10px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:rgba(255,255,255,0.42);">STILL</span>
+                  <div style="position:relative;">
+                    <p style="font:600 22px/1.05 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 8px; letter-spacing:-0.01em;">Parasite</p>
+                    <div style="display:flex; align-items:center; gap:7px;"><div style="width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,#AFA9EC,#7F77DD);"></div><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#e6e6ea;">@bongworld</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#9a9aa0; border:1px solid #3a3a40; padding:3px 6px; border-radius:20px;">host</span></div>
+                  </div>
+                </div>
+                <div style="padding:11px 13px;">
+                  <div style="height:3px; background:#2a2a2e; border-radius:2px; margin-bottom:7px; overflow:hidden;"><div style="width:60%; height:100%; background:#AFA9EC; border-radius:2px;"></div></div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font:500 12px/1 'JetBrains Mono',monospace; color:#6a6a70;">9:00 – 10:30 PM</span><span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">Up next · Mother 11PM</span></div>
+                </div>
+              </div>
+
+              <div style="background:#141418; border-radius:16px; overflow:hidden; border:1px solid #26262a;">
+                <div style="padding:11px 13px; display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:7px;"><span style="width:8px; height:8px; border-radius:50%; background:#97C459;"></span><span style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.1em; color:#97C459; white-space:nowrap;">A24 Collection</span></div>
+                  <div style="display:flex; align-items:center; gap:8px;"><span style="display:flex; align-items:center; gap:4px; background:#4A1B0C; color:#F0997B; font:600 11px/1 'JetBrains Mono',monospace; padding:4px 7px; border-radius:5px;"><span style="width:5px; height:5px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span><span style="font:500 12px/1 'JetBrains Mono',monospace; color:#b8b8bc; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:12px;" aria-hidden="true"></i>876</span></div>
+                </div>
+                <div style="height:176px; position:relative; background:#1c1a26; display:flex; align-items:flex-end; padding:14px; overflow:hidden;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px); pointer-events:none;"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(130% 90% at 82% 6%, rgba(151,196,89,0.20), transparent 58%);"></div>
+                  <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.62), transparent 56%);"></div>
+                  <span style="position:absolute; top:12px; left:13px; font:500 10px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:rgba(255,255,255,0.42);">STILL</span>
+                  <div style="position:relative;">
+                    <p style="font:600 22px/1.05 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 8px; letter-spacing:-0.01em;">Lady Bird</p>
+                    <div style="display:flex; align-items:center; gap:7px;"><div style="width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,#97C459,#5f8a2e);"></div><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#e6e6ea;">@a24curates</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#9a9aa0; border:1px solid #3a3a40; padding:3px 6px; border-radius:20px;">host</span></div>
+                  </div>
+                </div>
+                <div style="padding:11px 13px;">
+                  <div style="height:3px; background:#2a2a2e; border-radius:2px; margin-bottom:7px; overflow:hidden;"><div style="width:30%; height:100%; background:#97C459; border-radius:2px;"></div></div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font:500 12px/1 'JetBrains Mono',monospace; color:#6a6a70;">9:00 – 11:00 PM</span><span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">Up next · Aftersun 11PM</span></div>
+                </div>
+              </div>
+
+              <div style="background:#141418; border-radius:16px; overflow:hidden; border:1px solid #26262a;">
+                <div style="padding:11px 13px; display:flex; justify-content:space-between; align-items:center;">
+                  <div style="display:flex; align-items:center; gap:7px;"><span style="width:8px; height:8px; border-radius:50%; background:#F0997B;"></span><span style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.1em; color:#F0997B; white-space:nowrap;">Pride Month</span></div>
+                  <div style="display:flex; align-items:center; gap:8px;"><span style="display:flex; align-items:center; gap:4px; background:#4A1B0C; color:#F0997B; font:600 11px/1 'JetBrains Mono',monospace; padding:4px 7px; border-radius:5px;"><span style="width:5px; height:5px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span><span style="font:500 12px/1 'JetBrains Mono',monospace; color:#b8b8bc; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:12px;" aria-hidden="true"></i>1.4k</span></div>
+                </div>
+                <div style="height:176px; position:relative; background:#261a16; display:flex; align-items:flex-end; padding:14px; overflow:hidden;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px); pointer-events:none;"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(130% 90% at 82% 6%, rgba(240,153,123,0.22), transparent 58%);"></div>
+                  <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.62), transparent 56%);"></div>
+                  <span style="position:absolute; top:12px; left:13px; font:500 10px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:rgba(255,255,255,0.42);">STILL</span>
+                  <div style="position:relative;">
+                    <p style="font:600 22px/1.05 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 8px; letter-spacing:-0.01em;">Moonlight</p>
+                    <div style="display:flex; align-items:center; gap:7px;"><div style="width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,#F0997B,#D85A30);"></div><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#e6e6ea;">@queerframe</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#9a9aa0; border:1px solid #3a3a40; padding:3px 6px; border-radius:20px;">host</span></div>
+                  </div>
+                </div>
+                <div style="padding:11px 13px;">
+                  <div style="height:3px; background:#2a2a2e; border-radius:2px; margin-bottom:7px; overflow:hidden;"><div style="width:75%; height:100%; background:#F0997B; border-radius:2px;"></div></div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font:500 12px/1 'JetBrains Mono',monospace; color:#6a6a70;">9:00 – 10:30 PM</span><span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">Up next · Carol 10:30</span></div>
+                </div>
+              </div>
+
+            </div>
+
+            <div style="display:flex; justify-content:space-around; align-items:center; padding:14px 0 8px; margin-top:8px; border-top:1px solid #1f1f23;">
+              <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+              <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            </div>
+            <div style="display:flex; justify-content:center; padding-bottom:8px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION B · Compact Tuner</div>
+          <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 6px;">
+              <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#fff;">9:00</span>
+              <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:15px;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 18px 12px;">
+              <h1 style="font:600 27px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0; letter-spacing:-0.01em;">Cinema</h1>
+              <div style="width:38px; height:38px; border-radius:50%; background:#1a1a1f; display:flex; align-items:center; justify-content:center;"><i class="ti ti-search" style="font-size:18px; color:#fff;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; gap:22px; padding:0 18px; border-bottom:1px solid #1f1f23;">
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Tudo</span>
+              <span style="font:500 14px/1 'Schibsted Grotesk',sans-serif; color:#fff; padding-bottom:13px; border-bottom:2px solid #97C459; margin-bottom:-1px;">Oficial</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Festival</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Criador</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 18px 8px;">
+              <span style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.1em; color:#6a6a70; white-space:nowrap;">5 HALLS LIVE NOW</span>
+              <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#8a8a8e; display:flex; align-items:center; gap:4px;">Sort <i class="ti ti-chevron-down" style="font-size:12px;" aria-hidden="true"></i></span>
+            </div>
+
+            <div style="padding:0 14px 4px; display:flex; flex-direction:column; gap:8px;">
+
+              <div style="display:flex; gap:11px; align-items:center; background:#141418; border:1px solid #26262a; border-radius:14px; padding:9px; position:relative; overflow:hidden;">
+                <span style="position:absolute; left:0; top:0; bottom:0; width:3px; background:#AFA9EC;"></span>
+                <div style="width:84px; height:64px; border-radius:9px; background:#1c2620; position:relative; overflow:hidden; flex:0 0 auto;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px);"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(120% 100% at 80% 10%, rgba(175,169,236,0.28), transparent 60%);"></div>
+                  <span style="position:absolute; bottom:5px; left:6px; font:600 10px/1 'JetBrains Mono',monospace; color:#fff; display:flex; align-items:center; gap:3px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;"><span style="font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#AFA9EC;">BONG</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#8a8a8e; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>2.1k</span></div>
+                  <p style="font:600 16px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 6px;">Parasite</p>
+                  <div style="height:2px; background:#2a2a2e; border-radius:2px; margin-bottom:5px; overflow:hidden;"><div style="width:60%; height:100%; background:#AFA9EC;"></div></div>
+                  <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">@bongworld · next Mother 11PM</span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:11px; align-items:center; background:#141418; border:1px solid #26262a; border-radius:14px; padding:9px; position:relative; overflow:hidden;">
+                <span style="position:absolute; left:0; top:0; bottom:0; width:3px; background:#97C459;"></span>
+                <div style="width:84px; height:64px; border-radius:9px; background:#1c1a26; position:relative; overflow:hidden; flex:0 0 auto;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px);"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(120% 100% at 80% 10%, rgba(151,196,89,0.26), transparent 60%);"></div>
+                  <span style="position:absolute; bottom:5px; left:6px; font:600 10px/1 'JetBrains Mono',monospace; color:#fff; display:flex; align-items:center; gap:3px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;"><span style="font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#97C459;">A24</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#8a8a8e; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>876</span></div>
+                  <p style="font:600 16px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 6px;">Lady Bird</p>
+                  <div style="height:2px; background:#2a2a2e; border-radius:2px; margin-bottom:5px; overflow:hidden;"><div style="width:30%; height:100%; background:#97C459;"></div></div>
+                  <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">@a24curates · next Aftersun 11PM</span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:11px; align-items:center; background:#141418; border:1px solid #26262a; border-radius:14px; padding:9px; position:relative; overflow:hidden;">
+                <span style="position:absolute; left:0; top:0; bottom:0; width:3px; background:#F0997B;"></span>
+                <div style="width:84px; height:64px; border-radius:9px; background:#261a16; position:relative; overflow:hidden; flex:0 0 auto;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px);"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(120% 100% at 80% 10%, rgba(240,153,123,0.28), transparent 60%);"></div>
+                  <span style="position:absolute; bottom:5px; left:6px; font:600 10px/1 'JetBrains Mono',monospace; color:#fff; display:flex; align-items:center; gap:3px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;"><span style="font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#F0997B;">PRIDE</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#8a8a8e; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>1.4k</span></div>
+                  <p style="font:600 16px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 6px;">Moonlight</p>
+                  <div style="height:2px; background:#2a2a2e; border-radius:2px; margin-bottom:5px; overflow:hidden;"><div style="width:75%; height:100%; background:#F0997B;"></div></div>
+                  <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">@queerframe · next Carol 10:30</span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:11px; align-items:center; background:#141418; border:1px solid #26262a; border-radius:14px; padding:9px; position:relative; overflow:hidden;">
+                <span style="position:absolute; left:0; top:0; bottom:0; width:3px; background:#85B7EB;"></span>
+                <div style="width:84px; height:64px; border-radius:9px; background:#16202a; position:relative; overflow:hidden; flex:0 0 auto;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px);"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(120% 100% at 80% 10%, rgba(133,183,235,0.28), transparent 60%);"></div>
+                  <span style="position:absolute; bottom:5px; left:6px; font:600 10px/1 'JetBrains Mono',monospace; color:#fff; display:flex; align-items:center; gap:3px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;"><span style="font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#85B7EB; white-space:nowrap;">SCI-FI</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#8a8a8e; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>3.4k</span></div>
+                  <p style="font:600 16px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 6px;">Blade Runner 2049</p>
+                  <div style="height:2px; background:#2a2a2e; border-radius:2px; margin-bottom:5px; overflow:hidden;"><div style="width:45%; height:100%; background:#85B7EB;"></div></div>
+                  <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">@neonreel · next Arrival 11PM</span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:11px; align-items:center; background:#141418; border:1px solid #26262a; border-radius:14px; padding:9px; position:relative; overflow:hidden;">
+                <span style="position:absolute; left:0; top:0; bottom:0; width:3px; background:#FAC775;"></span>
+                <div style="width:84px; height:64px; border-radius:9px; background:#26210f; position:relative; overflow:hidden; flex:0 0 auto;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px);"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(120% 100% at 80% 10%, rgba(250,199,117,0.28), transparent 60%);"></div>
+                  <span style="position:absolute; bottom:5px; left:6px; font:600 10px/1 'JetBrains Mono',monospace; color:#fff; display:flex; align-items:center; gap:3px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;"><span style="font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#FAC775; white-space:nowrap;">Cannes Winners</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#8a8a8e; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>980</span></div>
+                  <p style="font:600 16px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 6px;">Shoplifters</p>
+                  <div style="height:2px; background:#2a2a2e; border-radius:2px; margin-bottom:5px; overflow:hidden;"><div style="width:20%; height:100%; background:#FAC775;"></div></div>
+                  <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">@cannesclub · next Drive My Car 11PM</span>
+                </div>
+              </div>
+
+            </div>
+
+            <div style="display:flex; justify-content:space-around; align-items:center; padding:14px 0 8px; margin-top:10px; border-top:1px solid #1f1f23;">
+              <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+              <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            </div>
+            <div style="display:flex; justify-content:center; padding-bottom:8px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div data-screen-label="Screen 2 — EPG Timeline">
+      <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:6px;">
+        <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#97C459;">02</span>
+        <h2 style="font:600 24px/1.1 'Schibsted Grotesk',sans-serif; letter-spacing:-0.01em; margin:0;">EPG Timeline</h2>
+      </div>
+      <p style="font:400 14px/1.55 'Schibsted Grotesk',sans-serif; color:#55555d; margin:0; max-width:640px;">Program-guide thinking. Shows not just what's on now but what's coming up across the night. Best for planning and for power-viewers who treat halls like TV channels.</p>
+
+      <div style="display:flex; gap:44px; flex-wrap:wrap; margin-top:28px;">
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION A · Broadcast Grid</div>
+          <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 6px;">
+              <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#fff;">9:42</span>
+              <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:15px;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 18px 12px;">
+              <h1 style="font:600 27px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0; letter-spacing:-0.01em;">Cinema</h1>
+              <div style="width:38px; height:38px; border-radius:50%; background:#1a1a1f; display:flex; align-items:center; justify-content:center;"><i class="ti ti-search" style="font-size:18px; color:#fff;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; gap:22px; padding:0 18px; border-bottom:1px solid #1f1f23;">
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Tudo</span>
+              <span style="font:500 14px/1 'Schibsted Grotesk',sans-serif; color:#fff; padding-bottom:13px; border-bottom:2px solid #97C459; margin-bottom:-1px;">Oficial</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Festival</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Criador</span>
+            </div>
+
+            <div style="position:relative; padding:12px 16px 16px;">
+              <div style="display:flex; align-items:center; margin-bottom:10px;">
+                <div style="width:60px; flex:0 0 auto; font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#6a6a70;">HALL</div>
+                <div style="flex:1; display:flex; justify-content:space-between; font:500 11px/1 'JetBrains Mono',monospace; color:#6a6a70;"><span>9PM</span><span>9:30</span><span>10PM</span><span>10:30</span><span>11PM</span></div>
+              </div>
+
+              <div style="display:flex; align-items:stretch; margin-bottom:8px;">
+                <div style="width:60px; flex:0 0 auto; display:flex; flex-direction:column; justify-content:center; gap:3px;"><div style="display:flex; align-items:center; gap:5px;"><span style="width:7px; height:7px; border-radius:2px; background:#AFA9EC;"></span><span style="font:600 11px/1 'JetBrains Mono',monospace; color:#AFA9EC;">BONG</span></div></div>
+                <div style="flex:1; display:flex; gap:5px; overflow:hidden;">
+                  <div style="flex:0 0 176px; background:linear-gradient(135deg,rgba(175,169,236,0.18),rgba(175,169,236,0.05)); border:1px solid #4a4577; border-radius:10px; padding:8px 9px; position:relative; overflow:hidden;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;"><span style="font:600 10px/1 'JetBrains Mono',monospace; color:#AFA9EC; display:flex; align-items:center; gap:4px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>9:00–10:30</span><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#b8b8bc; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>2.1k</span></div>
+                    <p style="font:600 15px/1.05 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Parasite</p>
+                    <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#9a9aa0;">@bongworld</span>
+                  </div>
+                  <div style="flex:0 0 88px; background:#17171b; border:1px solid #2a2a2e; border-radius:10px; padding:8px 9px; display:flex; flex-direction:column; justify-content:center;"><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#6a6a70; margin-bottom:4px;">10:30</span><span style="font:500 13px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">TBA</span></div>
+                  <div style="flex:0 0 110px; background:#17171b; border:1px solid #2a2a2e; border-radius:10px; padding:8px 9px;"><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#6a6a70;">11PM</span><p style="font:600 13px/1.1 'Schibsted Grotesk',sans-serif; color:#d2d2d6; margin:5px 0 0;">Mother</p></div>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:stretch; margin-bottom:8px;">
+                <div style="width:60px; flex:0 0 auto; display:flex; flex-direction:column; justify-content:center; gap:3px;"><div style="display:flex; align-items:center; gap:5px;"><span style="width:7px; height:7px; border-radius:2px; background:#97C459;"></span><span style="font:600 11px/1 'JetBrains Mono',monospace; color:#97C459;">A24</span></div></div>
+                <div style="flex:1; display:flex; gap:5px; overflow:hidden;">
+                  <div style="flex:0 0 236px; background:linear-gradient(135deg,rgba(151,196,89,0.18),rgba(151,196,89,0.05)); border:1px solid #4f7026; border-radius:10px; padding:8px 9px; position:relative; overflow:hidden;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;"><span style="font:600 10px/1 'JetBrains Mono',monospace; color:#97C459; display:flex; align-items:center; gap:4px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>9:00–11:00</span><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#b8b8bc; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>876</span></div>
+                    <p style="font:600 15px/1.05 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Lady Bird</p>
+                    <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#9a9aa0;">@a24curates</span>
+                  </div>
+                  <div style="flex:0 0 110px; background:#17171b; border:1px solid #2a2a2e; border-radius:10px; padding:8px 9px;"><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#6a6a70;">11PM</span><p style="font:600 13px/1.1 'Schibsted Grotesk',sans-serif; color:#d2d2d6; margin:5px 0 0;">Aftersun</p></div>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:stretch; margin-bottom:8px;">
+                <div style="width:60px; flex:0 0 auto; display:flex; flex-direction:column; justify-content:center; gap:3px;"><div style="display:flex; align-items:center; gap:5px;"><span style="width:7px; height:7px; border-radius:2px; background:#F0997B;"></span><span style="font:600 11px/1 'JetBrains Mono',monospace; color:#F0997B;">PRIDE</span></div></div>
+                <div style="flex:1; display:flex; gap:5px; overflow:hidden;">
+                  <div style="flex:0 0 176px; background:linear-gradient(135deg,rgba(240,153,123,0.18),rgba(240,153,123,0.05)); border:1px solid #7a4330; border-radius:10px; padding:8px 9px; position:relative; overflow:hidden;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;"><span style="font:600 10px/1 'JetBrains Mono',monospace; color:#F0997B; display:flex; align-items:center; gap:4px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>9:00–10:30</span><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#b8b8bc; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>1.4k</span></div>
+                    <p style="font:600 15px/1.05 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Moonlight</p>
+                    <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#9a9aa0;">@queerframe</span>
+                  </div>
+                  <div style="flex:0 0 130px; background:#17171b; border:1px solid #2a2a2e; border-radius:10px; padding:8px 9px;"><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#6a6a70;">10:30</span><p style="font:600 13px/1.1 'Schibsted Grotesk',sans-serif; color:#d2d2d6; margin:5px 0 0;">Carol</p></div>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:stretch;">
+                <div style="width:60px; flex:0 0 auto; display:flex; flex-direction:column; justify-content:center; gap:3px;"><div style="display:flex; align-items:center; gap:5px;"><span style="width:7px; height:7px; border-radius:2px; background:#85B7EB;"></span><span style="font:600 11px/1 'JetBrains Mono',monospace; color:#85B7EB;">SF</span></div></div>
+                <div style="flex:1; display:flex; gap:5px; overflow:hidden;">
+                  <div style="flex:0 0 206px; background:linear-gradient(135deg,rgba(133,183,235,0.18),rgba(133,183,235,0.05)); border:1px solid #2f5e8a; border-radius:10px; padding:8px 9px; position:relative; overflow:hidden;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;"><span style="font:600 10px/1 'JetBrains Mono',monospace; color:#85B7EB; display:flex; align-items:center; gap:4px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>8:30–11:00</span><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#b8b8bc; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>3.4k</span></div>
+                    <p style="font:600 15px/1.05 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Blade Runner 2049</p>
+                    <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#9a9aa0;">@neonreel</span>
+                  </div>
+                  <div style="flex:0 0 120px; background:#17171b; border:1px solid #2a2a2e; border-radius:10px; padding:8px 9px;"><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#6a6a70;">11PM</span><p style="font:600 13px/1.1 'Schibsted Grotesk',sans-serif; color:#d2d2d6; margin:5px 0 0;">Arrival</p></div>
+                </div>
+              </div>
+
+              <div style="position:absolute; left:160px; top:30px; bottom:16px; width:2px; background:#97C459; box-shadow:0 0 8px rgba(151,196,89,0.6);"></div>
+              <div style="position:absolute; left:148px; top:18px; background:#97C459; color:#0b0b0d; font:600 8px/1 'JetBrains Mono',monospace; padding:2px 4px; border-radius:3px;">NOW</div>
+            </div>
+
+            <div style="display:flex; justify-content:space-around; align-items:center; padding:14px 0 8px; border-top:1px solid #1f1f23;">
+              <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+              <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            </div>
+            <div style="display:flex; justify-content:center; padding-bottom:8px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION B · Tonight's Timeline</div>
+          <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 6px;">
+              <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#fff;">9:42</span>
+              <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:15px;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 18px 12px;">
+              <h1 style="font:600 27px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0; letter-spacing:-0.01em;">Cinema</h1>
+              <div style="width:38px; height:38px; border-radius:50%; background:#1a1a1f; display:flex; align-items:center; justify-content:center;"><i class="ti ti-search" style="font-size:18px; color:#fff;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; gap:22px; padding:0 18px; border-bottom:1px solid #1f1f23;">
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Tudo</span>
+              <span style="font:500 14px/1 'Schibsted Grotesk',sans-serif; color:#fff; padding-bottom:13px; border-bottom:2px solid #97C459; margin-bottom:-1px;">Oficial</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Festival</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Criador</span>
+            </div>
+
+            <div style="padding:14px 18px 6px;"><span style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.12em; color:#6a6a70;">TONIGHT · ALL HALLS</span></div>
+
+            <div style="position:relative; padding:4px 18px 8px;">
+              <div style="position:absolute; left:64px; top:0; bottom:8px; width:1px; background:#26262a;"></div>
+
+              <div style="display:flex; align-items:center; gap:8px; margin:8px 0 12px; position:relative;">
+                <span style="font:600 11px/1 'JetBrains Mono',monospace; color:#97C459; width:46px; flex:0 0 auto;">9:42</span>
+                <span style="width:9px; height:9px; border-radius:50%; background:#97C459; box-shadow:0 0 8px rgba(151,196,89,0.7); flex:0 0 auto; z-index:1;"></span>
+                <div style="flex:1; height:1px; background:#97C459; opacity:0.5;"></div>
+                <span style="font:600 10px/1 'JetBrains Mono',monospace; color:#97C459;">NOW</span>
+              </div>
+
+              <div style="display:flex; gap:11px; margin-bottom:10px;">
+                <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#8a8a8e; width:42px; flex:0 0 auto; padding-top:2px;">9:00</span>
+                <span style="width:9px; height:9px; border-radius:50%; background:#AFA9EC; flex:0 0 auto; margin-top:3px; z-index:1; outline:3px solid #0b0b0d;"></span>
+                <div style="flex:1; background:#141418; border:1px solid #26262a; border-left:2px solid #AFA9EC; border-radius:11px; padding:9px 11px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"><span style="font:600 10px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#AFA9EC; white-space:nowrap;">Bong Joon-ho</span><span style="display:flex; align-items:center; gap:4px; background:#4A1B0C; color:#F0997B; font:600 8px/1 'JetBrains Mono',monospace; padding:3px 5px; border-radius:4px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span></div>
+                  <p style="font:600 16px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Parasite</p>
+                  <span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#7a7a80;">@bongworld · until 10:30 · 2.1k watching</span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:11px; margin-bottom:10px;">
+                <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#8a8a8e; width:42px; flex:0 0 auto; padding-top:2px;">9:00</span>
+                <span style="width:9px; height:9px; border-radius:50%; background:#97C459; flex:0 0 auto; margin-top:3px; z-index:1; outline:3px solid #0b0b0d;"></span>
+                <div style="flex:1; background:#141418; border:1px solid #26262a; border-left:2px solid #97C459; border-radius:11px; padding:9px 11px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"><span style="font:600 10px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#97C459; white-space:nowrap;">A24 Collection</span><span style="display:flex; align-items:center; gap:4px; background:#4A1B0C; color:#F0997B; font:600 8px/1 'JetBrains Mono',monospace; padding:3px 5px; border-radius:4px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span></div>
+                  <p style="font:600 16px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Lady Bird</p>
+                  <span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#7a7a80;">@a24curates · until 11:00 · 876 watching</span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:11px; margin-bottom:10px; opacity:0.62;">
+                <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#8a8a8e; width:42px; flex:0 0 auto; padding-top:2px;">10:30</span>
+                <span style="width:9px; height:9px; border-radius:50%; background:#3a3a40; flex:0 0 auto; margin-top:3px; z-index:1; outline:3px solid #0b0b0d;"></span>
+                <div style="flex:1; background:#121215; border:1px solid #232327; border-radius:11px; padding:9px 11px;">
+                  <span style="font:600 10px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#F0997B; white-space:nowrap;">Pride Month</span>
+                  <p style="font:600 15px/1.1 'Schibsted Grotesk',sans-serif; color:#d2d2d6; margin:4px 0;">Carol</p>
+                  <span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">@queerframe · starts 10:30</span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:11px; opacity:0.62;">
+                <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#8a8a8e; width:42px; flex:0 0 auto; padding-top:2px;">11:00</span>
+                <span style="width:9px; height:9px; border-radius:50%; background:#3a3a40; flex:0 0 auto; margin-top:3px; z-index:1; outline:3px solid #0b0b0d;"></span>
+                <div style="flex:1; background:#121215; border:1px solid #232327; border-radius:11px; padding:9px 11px;">
+                  <span style="font:600 10px/1 'JetBrains Mono',monospace; letter-spacing:0.08em; color:#85B7EB; white-space:nowrap;">Cosmic Sci-Fi</span>
+                  <p style="font:600 15px/1.1 'Schibsted Grotesk',sans-serif; color:#d2d2d6; margin:4px 0;">Arrival</p>
+                  <span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">@neonreel · starts 11:00</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-around; align-items:center; padding:14px 0 8px; border-top:1px solid #1f1f23;">
+              <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+              <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            </div>
+            <div style="display:flex; justify-content:center; padding-bottom:8px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div data-screen-label="Screen 3 — Featured Grid">
+      <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:6px;">
+        <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#97C459;">03</span>
+        <h2 style="font:600 24px/1.1 'Schibsted Grotesk',sans-serif; letter-spacing:-0.01em; margin:0;">Featured Grid</h2>
+      </div>
+      <p style="font:400 14px/1.55 'Schibsted Grotesk',sans-serif; color:#55555d; margin:0; max-width:640px;">Editorial / discovery-first. Surfaces the hottest hall as a hero, then lets you scan all halls at a glance. Best for newcomers deciding where to drop in.</p>
+
+      <div style="display:flex; gap:44px; flex-wrap:wrap; margin-top:28px;">
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION A · Hero + Grid</div>
+          <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 6px;">
+              <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#fff;">9:00</span>
+              <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:15px;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 18px 12px;">
+              <h1 style="font:600 27px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0; letter-spacing:-0.01em;">Cinema</h1>
+              <div style="width:38px; height:38px; border-radius:50%; background:#1a1a1f; display:flex; align-items:center; justify-content:center;"><i class="ti ti-search" style="font-size:18px; color:#fff;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; gap:22px; padding:0 18px; border-bottom:1px solid #1f1f23;">
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Tudo</span>
+              <span style="font:500 14px/1 'Schibsted Grotesk',sans-serif; color:#fff; padding-bottom:13px; border-bottom:2px solid #97C459; margin-bottom:-1px;">Oficial</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Festival</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Criador</span>
+            </div>
+
+            <p style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.12em; color:#6a6a70; margin:16px 18px 10px;">NOW TRENDING</p>
+
+            <div style="margin:0 16px 18px; border-radius:18px; overflow:hidden; position:relative; height:222px; background:#1c1a26;">
+              <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px);"></div>
+              <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 75% 8%, rgba(151,196,89,0.22), transparent 56%);"></div>
+              <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent 50%);"></div>
+              <div style="position:absolute; top:12px; left:12px; background:rgba(0,0,0,0.5); padding:5px 11px; border-radius:8px; display:flex; align-items:center; gap:7px; backdrop-filter:blur(4px);"><span style="width:8px; height:8px; border-radius:50%; background:#97C459;"></span><span style="font:600 11px/1 'JetBrains Mono',monospace; color:#fff; letter-spacing:0.06em;">A24 Collection · LIVE</span></div>
+              <div style="position:absolute; top:12px; right:12px; background:rgba(0,0,0,0.5); padding:5px 9px; border-radius:8px; font:500 12px/1 'JetBrains Mono',monospace; color:#fff; display:flex; align-items:center; gap:4px; backdrop-filter:blur(4px);"><i class="ti ti-eye" style="font-size:12px;" aria-hidden="true"></i>876</div>
+              <span style="position:absolute; top:54px; left:14px; font:500 10px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:rgba(255,255,255,0.4);">STILL</span>
+              <div style="position:absolute; bottom:0; left:0; right:0; padding:16px;">
+                <p style="font:600 25px/1.05 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 9px; letter-spacing:-0.01em;">Lady Bird</p>
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <div style="display:flex; align-items:center; gap:7px;"><div style="width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,#97C459,#5f8a2e);"></div><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#e6e6ea;">@a24curates</span></div>
+                  <div style="width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px);"><span style="width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; margin-left:3px;"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <p style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.12em; color:#6a6a70; margin:0 18px 10px;">ALL HALLS</p>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:11px; padding:0 16px 16px;">
+
+              <div style="background:#141418; border-radius:14px; overflow:hidden; border:1px solid #26262a;">
+                <div style="height:104px; background:#1c2620; position:relative; overflow:hidden;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 80% 10%, rgba(175,169,236,0.22), transparent 60%);"></div>
+                  <span style="position:absolute; top:7px; left:8px; font:600 11px/1 'JetBrains Mono',monospace; color:#AFA9EC; letter-spacing:0.05em;">BONG</span>
+                  <span style="position:absolute; top:7px; right:8px; background:rgba(0,0,0,0.5); font:500 11px/1 'JetBrains Mono',monospace; color:#fff; padding:3px 5px; border-radius:5px; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>2.1k</span>
+                </div>
+                <div style="padding:9px 11px;"><p style="font:600 14px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 5px;">Parasite</p><div style="display:flex; align-items:center; gap:5px;"><div style="width:14px; height:14px; border-radius:50%; background:linear-gradient(135deg,#AFA9EC,#7F77DD);"></div><span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">@bongworld</span></div></div>
+              </div>
+
+              <div style="background:#141418; border-radius:14px; overflow:hidden; border:1px solid #26262a;">
+                <div style="height:104px; background:#261a16; position:relative; overflow:hidden;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 80% 10%, rgba(240,153,123,0.24), transparent 60%);"></div>
+                  <span style="position:absolute; top:7px; left:8px; font:600 11px/1 'JetBrains Mono',monospace; color:#F0997B; letter-spacing:0.05em;">PRIDE</span>
+                  <span style="position:absolute; top:7px; right:8px; background:rgba(0,0,0,0.5); font:500 11px/1 'JetBrains Mono',monospace; color:#fff; padding:3px 5px; border-radius:5px; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>1.4k</span>
+                </div>
+                <div style="padding:9px 11px;"><p style="font:600 14px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 5px;">Moonlight</p><div style="display:flex; align-items:center; gap:5px;"><div style="width:14px; height:14px; border-radius:50%; background:linear-gradient(135deg,#F0997B,#D85A30);"></div><span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">@queerframe</span></div></div>
+              </div>
+
+              <div style="background:#141418; border-radius:14px; overflow:hidden; border:1px solid #26262a;">
+                <div style="height:104px; background:#16202a; position:relative; overflow:hidden;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 80% 10%, rgba(133,183,235,0.24), transparent 60%);"></div>
+                  <span style="position:absolute; top:7px; left:8px; font:600 11px/1 'JetBrains Mono',monospace; color:#85B7EB; letter-spacing:0.05em; white-space:nowrap;">SCI-FI</span>
+                  <span style="position:absolute; top:7px; right:8px; background:rgba(0,0,0,0.5); font:500 11px/1 'JetBrains Mono',monospace; color:#fff; padding:3px 5px; border-radius:5px; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>3.4k</span>
+                </div>
+                <div style="padding:9px 11px;"><p style="font:600 14px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 5px;">Blade Runner 2049</p><div style="display:flex; align-items:center; gap:5px;"><div style="width:14px; height:14px; border-radius:50%; background:linear-gradient(135deg,#85B7EB,#378ADD);"></div><span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">@neonreel</span></div></div>
+              </div>
+
+              <div style="background:#141418; border-radius:14px; overflow:hidden; border:1px solid #26262a;">
+                <div style="height:104px; background:#26210f; position:relative; overflow:hidden;">
+                  <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+                  <div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 80% 10%, rgba(250,199,117,0.24), transparent 60%);"></div>
+                  <span style="position:absolute; top:7px; left:8px; font:600 11px/1 'JetBrains Mono',monospace; color:#FAC775; letter-spacing:0.05em; white-space:nowrap;">Cannes Winners</span>
+                  <span style="position:absolute; top:7px; right:8px; background:rgba(0,0,0,0.5); font:500 11px/1 'JetBrains Mono',monospace; color:#fff; padding:3px 5px; border-radius:5px; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>980</span>
+                </div>
+                <div style="padding:9px 11px;"><p style="font:600 14px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 5px;">Shoplifters</p><div style="display:flex; align-items:center; gap:5px;"><div style="width:14px; height:14px; border-radius:50%; background:linear-gradient(135deg,#FAC775,#D89B3A);"></div><span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">@cannesclub</span></div></div>
+              </div>
+
+            </div>
+
+            <div style="display:flex; justify-content:space-around; align-items:center; padding:14px 0 8px; border-top:1px solid #1f1f23;">
+              <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+              <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            </div>
+            <div style="display:flex; justify-content:center; padding-bottom:8px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION B · Editorial Mix</div>
+          <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 6px;">
+              <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#fff;">9:00</span>
+              <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:15px;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 18px 12px;">
+              <h1 style="font:600 27px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0; letter-spacing:-0.01em;">Cinema</h1>
+              <div style="width:38px; height:38px; border-radius:50%; background:#1a1a1f; display:flex; align-items:center; justify-content:center;"><i class="ti ti-search" style="font-size:18px; color:#fff;" aria-hidden="true"></i></div>
+            </div>
+            <div style="display:flex; gap:22px; padding:0 18px; border-bottom:1px solid #1f1f23;">
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Tudo</span>
+              <span style="font:500 14px/1 'Schibsted Grotesk',sans-serif; color:#fff; padding-bottom:13px; border-bottom:2px solid #97C459; margin-bottom:-1px;">Oficial</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Festival</span>
+              <span style="font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e; padding-bottom:13px;">Criador</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin:16px 18px 10px;"><span style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.12em; color:#85B7EB;">EDITOR'S PICK</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#6a6a70;">3.4k watching</span></div>
+
+            <div style="margin:0 16px 18px; border-radius:18px; overflow:hidden; position:relative; height:188px; background:#16202a;">
+              <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px);"></div>
+              <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 72% 6%, rgba(133,183,235,0.28), transparent 56%);"></div>
+              <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.72), transparent 52%);"></div>
+              <div style="position:absolute; top:12px; left:12px; background:rgba(0,0,0,0.5); padding:5px 11px; border-radius:8px; display:flex; align-items:center; gap:7px; backdrop-filter:blur(4px);"><span style="width:8px; height:8px; border-radius:50%; background:#85B7EB;"></span><span style="font:600 11px/1 'JetBrains Mono',monospace; color:#fff; letter-spacing:0.06em;">Cosmic Sci-Fi · LIVE</span></div>
+              <span style="position:absolute; top:50px; left:14px; font:500 10px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:rgba(255,255,255,0.4);">STILL</span>
+              <div style="position:absolute; bottom:0; left:0; right:0; padding:15px;">
+                <p style="font:600 22px/1.04 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 8px; letter-spacing:-0.01em;">Blade Runner 2049</p>
+                <div style="display:flex; align-items:center; gap:7px;"><div style="width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,#85B7EB,#378ADD);"></div><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#e6e6ea;">@neonreel</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#cfd9e4; border:1px solid rgba(255,255,255,0.25); padding:3px 7px; border-radius:20px;">host pick</span></div>
+              </div>
+            </div>
+
+            <p style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.12em; color:#6a6a70; margin:0 18px 10px;">RISING NOW</p>
+            <div style="display:flex; gap:11px; overflow:hidden; padding:0 16px 16px;">
+              <div style="flex:0 0 126px; border-radius:14px; overflow:hidden; background:#1c2620; position:relative; height:152px;">
+                <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+                <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 75% 8%, rgba(175,169,236,0.26), transparent 58%);"></div>
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.78), transparent 50%);"></div>
+                <span style="position:absolute; top:8px; left:9px; font:600 11px/1 'JetBrains Mono',monospace; color:#AFA9EC;">BONG</span>
+                <span style="position:absolute; top:8px; right:9px; font:500 10px/1 'JetBrains Mono',monospace; color:#fff; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>2.1k</span>
+                <div style="position:absolute; bottom:0; left:0; right:0; padding:10px;"><p style="font:600 15px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Parasite</p><span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#b8b8bc;">@bongworld</span></div>
+              </div>
+              <div style="flex:0 0 126px; border-radius:14px; overflow:hidden; background:#261a16; position:relative; height:152px;">
+                <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+                <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 75% 8%, rgba(240,153,123,0.26), transparent 58%);"></div>
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.78), transparent 50%);"></div>
+                <span style="position:absolute; top:8px; left:9px; font:600 11px/1 'JetBrains Mono',monospace; color:#F0997B;">PRIDE</span>
+                <span style="position:absolute; top:8px; right:9px; font:500 10px/1 'JetBrains Mono',monospace; color:#fff; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>1.4k</span>
+                <div style="position:absolute; bottom:0; left:0; right:0; padding:10px;"><p style="font:600 15px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Moonlight</p><span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#b8b8bc;">@queerframe</span></div>
+              </div>
+              <div style="flex:0 0 70px; border-radius:14px; overflow:hidden; background:#26210f; position:relative; height:152px;">
+                <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 60% 8%, rgba(250,199,117,0.26), transparent 60%);"></div>
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.6), transparent 60%);"></div>
+                <span style="position:absolute; top:8px; left:8px; font:600 10px/1 'JetBrains Mono',monospace; color:#FAC775;">CANNES</span>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-around; align-items:center; padding:14px 0 8px; border-top:1px solid #1f1f23;">
+              <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+              <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            </div>
+            <div style="display:flex; justify-content:center; padding-bottom:8px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div data-screen-label="Screen 4 — Fullscreen Surf">
+      <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:6px;">
+        <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#97C459;">04</span>
+        <h2 style="font:600 24px/1.1 'Schibsted Grotesk',sans-serif; letter-spacing:-0.01em; margin:0;">Fullscreen Surf</h2>
+      </div>
+      <p style="font:400 14px/1.55 'Schibsted Grotesk',sans-serif; color:#55555d; margin:0; max-width:640px;">Most immersive. The hall plays full-bleed and you swipe between channels like flipping the dial. Best for instant, zero-decision viewing — drop in and surf.</p>
+
+      <div style="display:flex; gap:44px; flex-wrap:wrap; margin-top:28px;">
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION A · Immersive Dial</div>
+          <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+            <div style="position:relative; height:632px; background:#1c2620; overflow:hidden;">
+              <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px);"></div>
+              <div style="position:absolute; inset:0; background:radial-gradient(110% 60% at 70% 22%, rgba(151,196,89,0.22), transparent 55%);"></div>
+              <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 22%, transparent 52%, rgba(0,0,0,0.82) 100%);"></div>
+
+              <div style="position:absolute; top:13px; left:18px; right:18px; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#fff;">9:00</span>
+                <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:15px;" aria-hidden="true"></i></div>
+              </div>
+
+              <div style="position:absolute; top:44px; left:14px; display:flex; align-items:center; gap:7px; background:rgba(0,0,0,0.42); padding:6px 11px; border-radius:22px; backdrop-filter:blur(4px);"><span style="width:8px; height:8px; border-radius:50%; background:#AFA9EC;"></span><span style="font:600 11px/1 'JetBrains Mono',monospace; color:#fff; letter-spacing:0.06em; white-space:nowrap;">Bong Joon-ho</span></div>
+              <div style="position:absolute; top:44px; right:14px; display:flex; gap:7px;"><div style="background:rgba(0,0,0,0.42); padding:6px 10px; border-radius:22px; font:500 12px/1 'JetBrains Mono',monospace; color:#fff; display:flex; align-items:center; gap:4px; backdrop-filter:blur(4px);"><i class="ti ti-eye" style="font-size:12px;" aria-hidden="true"></i>2.1k</div><div style="width:30px; height:30px; border-radius:50%; background:rgba(0,0,0,0.42); display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px);"><i class="ti ti-volume-3" style="font-size:15px; color:#fff;" aria-hidden="true"></i></div></div>
+
+              <div style="position:absolute; right:16px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:11px; align-items:center;">
+                <i class="ti ti-chevron-up" style="font-size:15px; color:rgba(255,255,255,0.55);" aria-hidden="true"></i>
+                <span style="width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.35);"></span>
+                <span style="width:8px; height:26px; border-radius:5px; background:#AFA9EC; box-shadow:0 0 10px rgba(175,169,236,0.6);"></span>
+                <span style="width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.35);"></span>
+                <span style="width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.35);"></span>
+                <i class="ti ti-chevron-down" style="font-size:15px; color:rgba(255,255,255,0.55);" aria-hidden="true"></i>
+                <span style="font:500 8px/1.3 'JetBrains Mono',monospace; color:rgba(255,255,255,0.5); text-align:center; margin-top:2px;">SWIPE<br/>HALLS</span>
+              </div>
+
+              <div style="position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:rgba(0,0,0,0.32); border:1.5px solid rgba(255,255,255,0.5); display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px);"><span style="display:flex; gap:6px;"><span style="width:5px; height:22px; background:#fff; border-radius:2px;"></span><span style="width:5px; height:22px; background:#fff; border-radius:2px;"></span></span></div>
+
+              <div style="position:absolute; bottom:96px; left:0; right:0; padding:0 18px;">
+                <span style="display:inline-flex; align-items:center; gap:5px; background:#4A1B0C; color:#F0997B; font:600 10px/1 'JetBrains Mono',monospace; padding:4px 8px; border-radius:5px; margin-bottom:12px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span>
+                <p style="font:600 27px/1.02 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 10px; letter-spacing:-0.015em;">Parasite</p>
+                <div style="display:flex; align-items:center; gap:9px;"><div style="width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#AFA9EC,#7F77DD);"></div><span style="font:500 14px/1 'Schibsted Grotesk',sans-serif; color:#fff;">@bongworld</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#cfcfe4; border:1px solid rgba(255,255,255,0.28); padding:3px 7px; border-radius:20px;">host</span><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#b8b8bc;">· 9:00–10:30 PM</span></div>
+              </div>
+
+              <div style="position:absolute; bottom:54px; left:18px; right:18px; height:3px; background:rgba(255,255,255,0.2); border-radius:2px; overflow:hidden;"><div style="width:60%; height:100%; background:#AFA9EC; border-radius:2px;"></div></div>
+
+              <div style="position:absolute; bottom:12px; left:0; right:0; display:flex; gap:7px; padding:0 16px; overflow:hidden;">
+                <div style="flex:0 0 auto; background:#AFA9EC; color:#16143a; font:600 11px/1 'JetBrains Mono',monospace; padding:6px 11px; border-radius:7px; white-space:nowrap;">NOW · Parasite</div>
+                <div style="flex:0 0 auto; background:rgba(255,255,255,0.1); color:#cfcfd4; font:500 11px/1 'JetBrains Mono',monospace; padding:6px 11px; border-radius:7px; white-space:nowrap; backdrop-filter:blur(4px);">10:30 · TBA</div>
+                <div style="flex:0 0 auto; background:rgba(255,255,255,0.1); color:#cfcfd4; font:500 11px/1 'JetBrains Mono',monospace; padding:6px 11px; border-radius:7px; white-space:nowrap; backdrop-filter:blur(4px);">11PM · Mother</div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-around; align-items:center; padding:14px 0 8px; background:#0b0b0d;">
+              <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+              <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            </div>
+            <div style="display:flex; justify-content:center; padding-bottom:8px; background:#0b0b0d;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION B · Surf + Host</div>
+          <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+            <div style="position:relative; height:632px; background:#1c1a26; overflow:hidden;">
+              <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px);"></div>
+              <div style="position:absolute; inset:0; background:radial-gradient(110% 60% at 70% 26%, rgba(151,196,89,0.2), transparent 55%);"></div>
+              <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 26%, transparent 40%, rgba(0,0,0,0.88) 100%);"></div>
+
+              <div style="position:absolute; top:13px; left:18px; right:18px; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#fff;">9:00</span>
+                <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:13px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:15px;" aria-hidden="true"></i></div>
+              </div>
+
+              <div style="position:absolute; top:42px; left:0; right:0; display:flex; gap:8px; padding:0 14px; overflow:hidden;">
+                <span style="flex:0 0 auto; font:600 12px/1 'JetBrains Mono',monospace; color:#8a8a8e; padding:7px 10px;">BONG</span>
+                <span style="flex:0 0 auto; font:600 12px/1 'JetBrains Mono',monospace; color:#16143a; background:#97C459; padding:7px 13px; border-radius:18px;">A24</span>
+                <span style="flex:0 0 auto; font:600 12px/1 'JetBrains Mono',monospace; color:#8a8a8e; padding:7px 10px;">Pride</span>
+                <span style="flex:0 0 auto; font:600 12px/1 'JetBrains Mono',monospace; color:#8a8a8e; padding:7px 10px;">SCI-FI</span>
+                <span style="flex:0 0 auto; font:600 12px/1 'JetBrains Mono',monospace; color:#8a8a8e; padding:7px 10px;">CANNES</span>
+              </div>
+
+              <div style="position:absolute; top:104px; left:14px; display:flex; align-items:center; gap:5px; background:#4A1B0C; padding:5px 9px; border-radius:6px;"><span style="width:5px; height:5px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span><span style="font:600 10px/1 'JetBrains Mono',monospace; color:#F0997B;">LIVE</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#fff; margin-left:3px; display:flex; align-items:center; gap:3px;"><i class="ti ti-eye" style="font-size:11px;" aria-hidden="true"></i>876</span></div>
+
+              <div style="position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:26px;">
+                <i class="ti ti-chevron-left" style="font-size:24px; color:rgba(255,255,255,0.7);" aria-hidden="true"></i>
+                <div style="width:64px; height:64px; border-radius:50%; background:rgba(0,0,0,0.32); border:1.5px solid rgba(255,255,255,0.5); display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px);"><span style="display:flex; gap:6px;"><span style="width:5px; height:22px; background:#fff; border-radius:2px;"></span><span style="width:5px; height:22px; background:#fff; border-radius:2px;"></span></span></div>
+                <i class="ti ti-chevron-right" style="font-size:24px; color:rgba(255,255,255,0.7);" aria-hidden="true"></i>
+              </div>
+
+              <div style="position:absolute; bottom:140px; left:0; right:0; padding:0 18px;">
+                <p style="font:600 26px/1.02 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 8px; letter-spacing:-0.015em;">Lady Bird</p>
+                <span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#b8b8bc;">9:00 – 11:00 PM · Up next · Aftersun 11PM</span>
+              </div>
+
+              <div style="position:absolute; bottom:96px; left:18px; right:18px; height:3px; background:rgba(255,255,255,0.2); border-radius:2px; overflow:hidden;"><div style="width:30%; height:100%; background:#97C459; border-radius:2px;"></div></div>
+
+              <div style="position:absolute; bottom:14px; left:14px; right:14px; background:rgba(20,20,24,0.72); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:11px 13px; display:flex; align-items:center; gap:11px; backdrop-filter:blur(10px);">
+                <div style="width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#97C459,#5f8a2e); flex:0 0 auto;"></div>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;"><span style="font:600 14px/1 'Schibsted Grotesk',sans-serif; color:#fff;">@a24curates</span><span style="font:500 10px/1 'JetBrains Mono',monospace; color:#97C459; border:1px solid rgba(151,196,89,0.4); padding:2px 5px; border-radius:4px;">HOST</span></div>
+                  <span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#9a9aa0;">Hosting A24 Collection · 1.2k followers</span>
+                </div>
+                <button style="flex:0 0 auto; font:600 13px/1 'Schibsted Grotesk',sans-serif; color:#0b0b0d; background:#97C459; border:none; padding:9px 16px; border-radius:20px;">Follow</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-around; align-items:center; padding:14px 0 8px; background:#0b0b0d;">
+              <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+              <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+              <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            </div>
+            <div style="display:flex; justify-content:center; padding-bottom:8px; background:#0b0b0d;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTIONS_END -->
+
+  </div>
+
+  <div style="{{ detailWrapStyle }}">
+    <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:6px;">
+      <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#AFA9EC;">★</span>
+      <h2 style="font:600 24px/1.1 'Schibsted Grotesk',sans-serif; letter-spacing:-0.01em; margin:0;">Hall Detail — the live room</h2>
+    </div>
+    <p style="font:400 14px/1.55 'Schibsted Grotesk',sans-serif; color:#55555d; margin:0; max-width:660px;">Tap a hall from any browse view and you land here: the continuously-running room. Shown on the Bong Joon-ho hall. Three takes — a structured now-playing room, a cinematic hero, and a host-led social lounge.</p>
+
+    <div style="display:flex; gap:44px; flex-wrap:wrap; margin-top:28px;">
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION A · Now Playing Room</div>
+        <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 6px;">
+            <span style="font:600 14px/1 'JetBrains Mono',monospace; color:#fff;">9:42</span>
+            <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:14px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:14px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:16px;" aria-hidden="true"></i></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 16px 14px;">
+            <div style="display:flex; align-items:center; gap:11px;">
+              <i class="ti ti-chevron-left" style="font-size:24px; color:#fff;" aria-hidden="true"></i>
+              <div style="width:40px; height:40px; border-radius:11px; background:linear-gradient(135deg,#AFA9EC,#7F77DD);"></div>
+              <div>
+                <p style="font:600 20px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px; letter-spacing:-0.01em; white-space:nowrap;">Bong Joon-ho</p>
+                <span style="font:600 10px/1 'JetBrains Mono',monospace; letter-spacing:0.12em; color:#AFA9EC;">RETROSPECTIVE</span>
+              </div>
+            </div>
+            <span style="display:flex; align-items:center; gap:5px; background:#4A1B0C; color:#F0997B; font:600 11px/1 'JetBrains Mono',monospace; padding:6px 9px; border-radius:6px;"><span style="width:5px; height:5px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span>
+          </div>
+
+          <div style="margin:0 16px 18px; background:linear-gradient(160deg,#1a1726,#121216); border:1px solid #2e2a3d; border-radius:18px; overflow:hidden;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 14px 0;">
+              <span style="display:flex; align-items:center; gap:7px; font:600 13px/1 'Schibsted Grotesk',sans-serif; color:#F0997B;"><span style="width:7px; height:7px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>Now Playing</span>
+              <span style="font:500 13px/1 'JetBrains Mono',monospace; color:#9a9aa0;">42:18 / 2:12:00</span>
+            </div>
+            <div style="display:flex; gap:14px; padding:14px;">
+              <div style="width:92px; height:128px; border-radius:11px; background:#1c1a2a; position:relative; overflow:hidden; flex:0 0 auto;">
+                <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 3px);"></div>
+                <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 70% 12%, rgba(175,169,236,0.38), transparent 60%);"></div>
+                <span style="position:absolute; bottom:8px; left:8px; font:500 9px/1 'JetBrains Mono',monospace; letter-spacing:0.12em; color:rgba(255,255,255,0.5);">POSTER</span>
+              </div>
+              <div style="flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center;">
+                <p style="font:700 30px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 8px; letter-spacing:-0.02em;">PARASITE</p>
+                <p style="font:400 14px/1.3 'Schibsted Grotesk',sans-serif; color:#b8b8bc; margin:0 0 14px;">Bong Joon-ho · 2019 · 18+</p>
+                <div style="height:4px; background:#2a2738; border-radius:3px; overflow:hidden;"><div style="width:32%; height:100%; background:#AFA9EC; border-radius:3px;"></div></div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:13px 14px; border-top:1px solid #2a2738;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#AFA9EC,#7F77DD); display:flex; align-items:center; justify-content:center; font:600 12px/1 'Schibsted Grotesk',sans-serif; color:#16143a;">BW</div>
+                <span style="font:500 15px/1 'Schibsted Grotesk',sans-serif; color:#e6e6ea;">@bongworld <span style="color:#8a8a8e;">hosting</span></span>
+              </div>
+              <span style="display:flex; align-items:center; gap:5px; font:700 18px/1 'Schibsted Grotesk',sans-serif; color:#AFA9EC;"><i class="ti ti-eye" style="font-size:16px;" aria-hidden="true"></i>3,218</span>
+            </div>
+          </div>
+
+          <p style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:#6a6a70; margin:0 18px 12px;">UP NEXT</p>
+          <div style="display:flex; flex-direction:column; gap:10px; padding:0 16px;">
+            <div style="display:flex; align-items:center; gap:13px; background:#141418; border:1px solid #26262a; border-radius:14px; padding:11px;">
+              <div style="width:54px; height:54px; border-radius:10px; background:#241a18; position:relative; overflow:hidden; flex:0 0 auto;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 70% 15%, rgba(240,153,123,0.32), transparent 60%);"></div></div>
+              <div style="flex:1; min-width:0;">
+                <p style="font:600 16px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Memories of Murder</p>
+                <span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#7a7a80;">@bongworld · 11:30 PM</span>
+              </div>
+              <span style="font:500 13px/1 'JetBrains Mono',monospace; color:#6a6a70; flex:0 0 auto;">2h 12m</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:13px; background:#141418; border:1px solid #26262a; border-radius:14px; padding:11px;">
+              <div style="width:54px; height:54px; border-radius:10px; background:#1a1f24; position:relative; overflow:hidden; flex:0 0 auto;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 70% 15%, rgba(133,183,235,0.3), transparent 60%);"></div></div>
+              <div style="flex:1; min-width:0;">
+                <p style="font:600 16px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 4px;">Mother</p>
+                <span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#7a7a80;">@bongworld · 1:45 AM</span>
+              </div>
+              <span style="font:500 13px/1 'JetBrains Mono',monospace; color:#6a6a70; flex:0 0 auto;">2h 09m</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:11px; padding:18px 16px 14px;">
+            <button style="flex:1; font:700 17px/1 'Schibsted Grotesk',sans-serif; color:#0b0b0d; background:#97C459; border:none; padding:17px; border-radius:15px; cursor:pointer;">Join Now</button>
+            <button style="width:54px; flex:0 0 auto; background:transparent; border:1px solid #3a3a40; border-radius:15px; display:flex; align-items:center; justify-content:center; cursor:pointer;"><i class="ti ti-bookmark" style="font-size:20px; color:#fff;" aria-hidden="true"></i></button>
+          </div>
+
+          <div style="display:flex; justify-content:space-around; align-items:center; padding:12px 0 8px; border-top:1px solid #1f1f23;">
+            <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+            <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+          </div>
+          <div style="display:flex; justify-content:center; padding-bottom:8px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION B · Cinematic Hero</div>
+        <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+          <div style="position:relative; height:372px; background:#1c1a26; overflow:hidden;">
+            <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px);"></div>
+            <div style="position:absolute; inset:0; background:radial-gradient(110% 70% at 68% 24%, rgba(175,169,236,0.32), transparent 55%);"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, transparent 24%, transparent 42%, rgba(0,0,0,0.92) 100%);"></div>
+
+            <div style="position:absolute; top:13px; left:18px; right:18px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font:600 14px/1 'JetBrains Mono',monospace; color:#fff;">9:42</span>
+              <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:14px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:14px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:16px;" aria-hidden="true"></i></div>
+            </div>
+
+            <div style="position:absolute; top:48px; left:14px; right:14px; display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <i class="ti ti-chevron-left" style="font-size:24px; color:#fff;" aria-hidden="true"></i>
+                <span style="display:flex; align-items:center; gap:7px; background:rgba(0,0,0,0.4); padding:6px 11px; border-radius:22px; backdrop-filter:blur(4px);"><span style="width:8px; height:8px; border-radius:50%; background:#AFA9EC;"></span><span style="font:600 12px/1 'JetBrains Mono',monospace; color:#fff; letter-spacing:0.04em; white-space:nowrap;">Bong Joon-ho</span></span>
+              </div>
+              <span style="display:flex; align-items:center; gap:5px; background:rgba(0,0,0,0.4); padding:6px 10px; border-radius:22px; font:500 12px/1 'JetBrains Mono',monospace; color:#fff; backdrop-filter:blur(4px);"><i class="ti ti-eye" style="font-size:13px;" aria-hidden="true"></i>3,218</span>
+            </div>
+
+            <div style="position:absolute; left:50%; top:40%; transform:translate(-50%,-50%); width:66px; height:66px; border-radius:50%; background:rgba(0,0,0,0.32); border:1.5px solid rgba(255,255,255,0.55); display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px);"><span style="display:flex; gap:6px;"><span style="width:5px; height:22px; background:#fff; border-radius:2px;"></span><span style="width:5px; height:22px; background:#fff; border-radius:2px;"></span></span></div>
+
+            <div style="position:absolute; bottom:16px; left:0; right:0; padding:0 18px;">
+              <span style="display:inline-flex; align-items:center; gap:6px; font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:#F0997B; margin-bottom:10px;"><span style="width:5px; height:5px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>NOW PLAYING</span>
+              <p style="font:700 32px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 7px; letter-spacing:-0.02em;">PARASITE</p>
+              <p style="font:400 14px/1.3 'Schibsted Grotesk',sans-serif; color:#cfcfd4; margin:0 0 13px;">Bong Joon-ho · 2019 · 18+</p>
+              <div style="display:flex; align-items:center; gap:9px; margin-bottom:13px;">
+                <div style="width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,#AFA9EC,#7F77DD); display:flex; align-items:center; justify-content:center; font:600 11px/1 'Schibsted Grotesk',sans-serif; color:#16143a;">BW</div>
+                <span style="font:500 14px/1 'Schibsted Grotesk',sans-serif; color:#e6e6ea;">@bongworld <span style="color:#9a9aa0;">hosting</span></span>
+              </div>
+              <div style="display:flex; align-items:center; gap:11px;">
+                <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#cfcfd4;">42:18</span>
+                <div style="flex:1; height:4px; background:rgba(255,255,255,0.2); border-radius:3px; overflow:hidden;"><div style="width:32%; height:100%; background:#AFA9EC; border-radius:3px;"></div></div>
+                <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#9a9aa0;">2:12:00</span>
+              </div>
+            </div>
+          </div>
+
+          <p style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:#6a6a70; margin:16px 18px 12px;">TONIGHT'S LINEUP</p>
+          <div style="display:flex; flex-direction:column; gap:2px; padding:0 16px;">
+            <div style="display:flex; align-items:center; gap:12px; padding:9px 10px; background:#15131d; border:1px solid #2e2a3d; border-radius:12px;">
+              <span style="width:9px; height:9px; border-radius:50%; background:#AFA9EC; box-shadow:0 0 8px rgba(175,169,236,0.7); flex:0 0 auto;"></span>
+              <div style="flex:1; min-width:0;"><p style="font:600 15px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0;">Parasite</p></div>
+              <span style="font:600 11px/1 'JetBrains Mono',monospace; color:#AFA9EC; flex:0 0 auto;">NOW · until 10:30</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:9px 10px;">
+              <span style="width:9px; height:9px; border-radius:50%; background:#3a3a40; flex:0 0 auto;"></span>
+              <div style="flex:1; min-width:0;"><p style="font:500 15px/1.1 'Schibsted Grotesk',sans-serif; color:#c8c8cc; margin:0;">Memories of Murder</p></div>
+              <span style="font:500 11px/1 'JetBrains Mono',monospace; color:#6a6a70; flex:0 0 auto;">11:30 · 2h12</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:9px 10px;">
+              <span style="width:9px; height:9px; border-radius:50%; background:#3a3a40; flex:0 0 auto;"></span>
+              <div style="flex:1; min-width:0;"><p style="font:500 15px/1.1 'Schibsted Grotesk',sans-serif; color:#c8c8cc; margin:0;">Mother</p></div>
+              <span style="font:500 11px/1 'JetBrains Mono',monospace; color:#6a6a70; flex:0 0 auto;">1:45 · 2h09</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:11px; padding:16px 16px 14px;">
+            <button style="flex:1; font:700 17px/1 'Schibsted Grotesk',sans-serif; color:#0b0b0d; background:#97C459; border:none; padding:17px; border-radius:15px; cursor:pointer;">Join Now</button>
+            <button style="width:54px; flex:0 0 auto; background:transparent; border:1px solid #3a3a40; border-radius:15px; display:flex; align-items:center; justify-content:center; cursor:pointer;"><i class="ti ti-bookmark" style="font-size:20px; color:#fff;" aria-hidden="true"></i></button>
+          </div>
+
+          <div style="display:flex; justify-content:space-around; align-items:center; padding:12px 0 8px; border-top:1px solid #1f1f23;">
+            <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+            <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+          </div>
+          <div style="display:flex; justify-content:center; padding-bottom:8px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION C · Social Lounge</div>
+        <div style="width:360px; background:#0b0b0d; border-radius:32px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 6px;">
+            <span style="font:600 14px/1 'JetBrains Mono',monospace; color:#fff;">9:42</span>
+            <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:14px;" aria-hidden="true"></i><i class="ti ti-wifi" style="font-size:14px;" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:16px;" aria-hidden="true"></i></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 16px 12px;">
+            <div style="display:flex; align-items:center; gap:11px;">
+              <i class="ti ti-chevron-left" style="font-size:24px; color:#fff;" aria-hidden="true"></i>
+              <p style="font:600 20px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0; letter-spacing:-0.01em; white-space:nowrap;">Bong Joon-ho</p>
+              <span style="display:flex; align-items:center; gap:4px; background:#4A1B0C; color:#F0997B; font:600 10px/1 'JetBrains Mono',monospace; padding:4px 7px; border-radius:5px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span>
+            </div>
+            <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#AFA9EC; display:flex; align-items:center; gap:4px;"><i class="ti ti-eye" style="font-size:13px;" aria-hidden="true"></i>3,218</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; margin:0 16px 16px; background:#141418; border:1px solid #26262a; border-radius:14px; padding:10px;">
+            <div style="width:42px; height:58px; border-radius:8px; background:#1c1a2a; position:relative; overflow:hidden; flex:0 0 auto;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 70% 12%, rgba(175,169,236,0.4), transparent 60%);"></div></div>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:6px;"><p style="font:700 16px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0; letter-spacing:-0.01em;">PARASITE</p><span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">Bong Joon-ho</span></div>
+              <div style="display:flex; align-items:center; gap:9px;"><div style="flex:1; height:3px; background:#2a2738; border-radius:2px; overflow:hidden;"><div style="width:32%; height:100%; background:#AFA9EC;"></div></div><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#9a9aa0;">42:18 / 2:12:00</span></div>
+            </div>
+          </div>
+
+          <div style="margin:0 16px 16px; background:linear-gradient(160deg,#1a1726,#131218); border:1px solid #2e2a3d; border-radius:16px; padding:14px;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:11px;">
+              <div style="width:50px; height:50px; border-radius:50%; background:linear-gradient(135deg,#AFA9EC,#7F77DD); display:flex; align-items:center; justify-content:center; font:600 16px/1 'Schibsted Grotesk',sans-serif; color:#16143a; flex:0 0 auto;">BW</div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:7px; margin-bottom:3px;"><span style="font:600 16px/1 'Schibsted Grotesk',sans-serif; color:#fff;">@bongworld</span><span style="font:600 9px/1 'JetBrains Mono',monospace; color:#AFA9EC; border:1px solid rgba(175,169,236,0.45); padding:3px 5px; border-radius:4px;">HOST</span></div>
+                <span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#9a9aa0;">Hosting tonight · 1.2k followers</span>
+              </div>
+              <button style="flex:0 0 auto; font:600 13px/1 'Schibsted Grotesk',sans-serif; color:#16143a; background:#AFA9EC; border:none; padding:9px 16px; border-radius:20px; cursor:pointer;">Follow</button>
+            </div>
+            <p style="font:400 14px/1.45 'Schibsted Grotesk',sans-serif; color:#c4c4c8; margin:0;">“The complete Bong filmography, in release order. Staying on for a live Q&amp;A after Mother — drop your questions in chat.”</p>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin:0 18px 12px;"><span style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:#6a6a70;">LIVE CHAT</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#5a5a60;">218 here</span></div>
+          <div style="display:flex; flex-direction:column; gap:11px; padding:0 16px;">
+            <div style="display:flex; gap:9px; align-items:flex-start;"><div style="width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#97C459,#5f8a2e); flex:0 0 auto;"></div><p style="margin:0; font:400 13px/1.35 'Schibsted Grotesk',sans-serif; color:#c4c4c8;"><span style="font-weight:600; color:#97C459;">@cinephile_jo</span> the bathroom flood scene gets me every time</p></div>
+            <div style="display:flex; gap:9px; align-items:flex-start;"><div style="width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#F0997B,#D85A30); flex:0 0 auto;"></div><p style="margin:0; font:400 13px/1.35 'Schibsted Grotesk',sans-serif; color:#c4c4c8;"><span style="font-weight:600; color:#F0997B;">@reel_talk</span> first watch and i'm not okay 😭</p></div>
+            <div style="display:flex; gap:9px; align-items:flex-start;"><div style="width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#85B7EB,#378ADD); flex:0 0 auto;"></div><p style="margin:0; font:400 13px/1.35 'Schibsted Grotesk',sans-serif; color:#c4c4c8;"><span style="font-weight:600; color:#85B7EB;">@nightowl</span> staying for the Q&amp;A, what a lineup</p></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; margin:13px 16px 0; background:#141418; border:1px solid #2a2a2e; border-radius:22px; padding:11px 15px;">
+            <span style="flex:1; font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">Say something…</span>
+            <i class="ti ti-send" style="font-size:18px; color:#AFA9EC;" aria-hidden="true"></i>
+          </div>
+
+          <p style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:#6a6a70; margin:18px 18px 12px;">UP NEXT</p>
+          <div style="display:flex; gap:9px; padding:0 16px; overflow:hidden;">
+            <div style="flex:1; background:#141418; border:1px solid #26262a; border-radius:12px; padding:11px 12px;"><span style="font:600 11px/1 'JetBrains Mono',monospace; color:#AFA9EC;">11:30 PM</span><p style="font:600 14px/1.15 'Schibsted Grotesk',sans-serif; color:#fff; margin:6px 0 0;">Memories of Murder</p></div>
+            <div style="flex:1; background:#141418; border:1px solid #26262a; border-radius:12px; padding:11px 12px;"><span style="font:600 11px/1 'JetBrains Mono',monospace; color:#AFA9EC;">1:45 AM</span><p style="font:600 14px/1.15 'Schibsted Grotesk',sans-serif; color:#fff; margin:6px 0 0;">Mother</p></div>
+          </div>
+
+          <div style="padding:18px 16px 14px;">
+            <button style="width:100%; font:700 17px/1 'Schibsted Grotesk',sans-serif; color:#0b0b0d; background:#97C459; border:none; padding:17px; border-radius:15px; cursor:pointer;">Join the Room</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-around; align-items:center; padding:12px 0 8px; border-top:1px solid #1f1f23;">
+            <i class="ti ti-home" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:4px;"><i class="ti ti-movie" style="font-size:21px; color:#fff;" aria-hidden="true"></i><span style="width:4px; height:4px; border-radius:50%; background:#97C459;"></span></div>
+            <i class="ti ti-broadcast" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+            <i class="ti ti-user" style="font-size:21px; color:#5a5a5e;" aria-hidden="true"></i>
+          </div>
+          <div style="display:flex; justify-content:center; padding-bottom:8px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="{{ liveWrapStyle }}">
+    <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:6px;">
+      <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#F0997B;">◉</span>
+      <h2 style="font:600 24px/1.1 'Schibsted Grotesk',sans-serif; letter-spacing:-0.01em; margin:0;">Live Room — surfing between halls</h2>
+    </div>
+    <p style="font:400 14px/1.55 'Schibsted Grotesk',sans-serif; color:#55555d; margin:0; max-width:680px;">You're inside the Bong Joon-ho hall, watching live. The real question: how do you flip to another hall the way you'd flip a TV channel — instant, lean-back, never losing your seat? Four mechanisms, from an immersive swipe to a classic remote.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
+      <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#5a5a62; background:#fff; border:1px solid #d8d8de; padding:7px 11px; border-radius:7px;">A · Swipe — vertical surf</span>
+      <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#5a5a62; background:#fff; border:1px solid #d8d8de; padding:7px 11px; border-radius:7px;">B · Dock — channel strip</span>
+      <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#5a5a62; background:#fff; border:1px solid #d8d8de; padding:7px 11px; border-radius:7px;">C · Modal — Switch Hall sheet</span>
+      <span style="font:500 12px/1 'JetBrains Mono',monospace; color:#5a5a62; background:#fff; border:1px solid #d8d8de; padding:7px 11px; border-radius:7px;">D · Guide — browse while watching</span>
+    </div>
+
+    <div style="display:flex; gap:44px; flex-wrap:wrap; margin-top:30px; align-items:flex-start;">
+
+      <div style="display:flex; flex-direction:column; gap:12px; max-width:360px;">
+        <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION A · Swipe Surf</div>
+        <div style="width:360px; height:780px; display:flex; flex-direction:column; background:#0b0b0d; border-radius:40px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 8px;">
+            <span style="font:600 14px/1 'JetBrains Mono',monospace; color:#fff;">9:42</span>
+            <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:14px;"></i><i class="ti ti-wifi" style="font-size:14px;"></i><i class="ti ti-battery-3" style="font-size:16px;"></i></div>
+          </div>
+
+          <div style="margin:0 10px; display:flex; align-items:center; justify-content:center; gap:7px; height:28px; background:#15140f; border:1px solid #2a2820; border-radius:14px 14px 5px 5px; opacity:0.62;">
+            <i class="ti ti-chevron-up" style="font-size:13px; color:#FAC775;"></i>
+            <span style="width:6px; height:6px; border-radius:50%; background:#FAC775;"></span>
+            <span style="font:600 11px/1 'JetBrains Mono',monospace; color:#FAC775; letter-spacing:0.04em;">Cannes Winners</span>
+            <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#7a7568;">· Anatomy of a Fall</span>
+          </div>
+
+          <div style="position:relative; margin:7px 10px; flex:1; min-height:0; border-radius:18px; overflow:hidden; background:#1c2620;">
+            <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+            <div style="position:absolute; inset:0; background:radial-gradient(120% 75% at 70% 14%, rgba(175,169,236,0.28), transparent 58%);"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.2) 42%, transparent 60%);"></div>
+
+            <div style="position:absolute; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="display:flex; align-items:center; gap:7px; background:rgba(0,0,0,0.42); padding:6px 11px; border-radius:22px;"><span style="width:8px; height:8px; border-radius:50%; background:#AFA9EC;"></span><span style="font:600 12px/1 'JetBrains Mono',monospace; color:#fff; letter-spacing:0.03em; white-space:nowrap;">Bong Joon-ho</span><span style="display:flex; align-items:center; gap:4px; background:#4A1B0C; color:#F0997B; font:700 9px/1 'JetBrains Mono',monospace; padding:3px 6px; border-radius:5px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span></span>
+              <span style="display:flex; align-items:center; gap:5px; background:rgba(0,0,0,0.42); padding:6px 10px; border-radius:22px; font:500 12px/1 'JetBrains Mono',monospace; color:#fff;"><i class="ti ti-eye" style="font-size:13px;"></i>3,218</span>
+            </div>
+
+            <div style="position:absolute; top:42%; left:0; right:0; transform:translateY(-50%); text-align:center;">
+              <span style="font:500 10px/1 'JetBrains Mono',monospace; letter-spacing:0.18em; color:rgba(255,255,255,0.4);">STILL</span>
+              <p style="font:700 40px/0.95 'Schibsted Grotesk',sans-serif; color:rgba(255,255,255,0.16); margin:8px 0 0; letter-spacing:-0.02em;">PARASITE</p>
+            </div>
+
+            <div style="position:absolute; top:50%; right:11px; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:9px; background:rgba(0,0,0,0.36); padding:11px 8px; border-radius:22px;">
+              <i class="ti ti-chevron-up" style="font-size:18px; color:rgba(255,255,255,0.85);"></i>
+              <span style="width:5px; height:5px; border-radius:50%; background:#FAC775;"></span>
+              <span style="width:6px; height:18px; border-radius:4px; background:#AFA9EC; box-shadow:0 0 9px rgba(175,169,236,0.8);"></span>
+              <span style="width:5px; height:5px; border-radius:50%; background:#97C459;"></span>
+              <span style="width:5px; height:5px; border-radius:50%; background:#F0997B;"></span>
+              <span style="width:5px; height:5px; border-radius:50%; background:#85B7EB;"></span>
+              <i class="ti ti-chevron-down" style="font-size:18px; color:rgba(255,255,255,0.85);"></i>
+              <span style="font:600 9px/1 'JetBrains Mono',monospace; color:rgba(255,255,255,0.6); letter-spacing:0.06em;">2/5</span>
+            </div>
+
+            <div style="position:absolute; left:0; right:0; bottom:0; padding:14px 14px 13px;">
+              <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+                <p style="margin:0; font:400 13px/1.3 'Schibsted Grotesk',sans-serif; color:#e2e2e6;"><span style="font-weight:600; color:#97C459;">@moviemia</span> first time watching, already hooked</p>
+                <p style="margin:0; font:400 13px/1.3 'Schibsted Grotesk',sans-serif; color:#e2e2e6;"><span style="font-weight:600; color:#F0997B;">@seoulcinema</span> this scene is so chilling 🎬</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:9px;">
+                <span style="font:500 11px/1 'JetBrains Mono',monospace; color:#cfcfd4;">42:18</span>
+                <div style="flex:1; height:3px; background:rgba(255,255,255,0.22); border-radius:3px; overflow:hidden;"><div style="width:32%; height:100%; background:#AFA9EC;"></div></div>
+                <span style="font:500 11px/1 'JetBrains Mono',monospace; color:#9a9aa0;">2:12:00</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:9px; margin-top:11px;">
+                <div style="flex:1; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.16); border-radius:20px; padding:9px 14px; font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#b8b8bc;">Say something…</div>
+                <div style="width:38px; height:38px; border-radius:50%; background:#97C459; display:flex; align-items:center; justify-content:center; flex:0 0 auto;"><i class="ti ti-send" style="font-size:17px; color:#0b0b0d;"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin:7px 10px 0; display:flex; align-items:center; justify-content:center; gap:7px; height:28px; background:#101510; border:1px solid #213018; border-radius:5px 5px 14px 14px; opacity:0.62;">
+            <span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#6b7a5d;">A24 Collection ·</span>
+            <span style="font:600 11px/1 'JetBrains Mono',monospace; color:#97C459; letter-spacing:0.04em;">Lady Bird</span>
+            <span style="width:6px; height:6px; border-radius:50%; background:#97C459;"></span>
+            <i class="ti ti-chevron-down" style="font-size:13px; color:#97C459;"></i>
+          </div>
+          <div style="display:flex; justify-content:center; padding:10px 0 9px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+        </div>
+        <p style="font:400 13px/1.5 'Schibsted Grotesk',sans-serif; color:#55555d; margin:2px 0 0;">Swipe the whole room up or down to land in the next hall — adjacent channels peek at the edges, the rail dots show where you are. Most immersive; zero chrome.</p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px; max-width:360px;">
+        <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION B · Channel Dock</div>
+        <div style="width:360px; height:780px; display:flex; flex-direction:column; background:#0b0b0d; border-radius:40px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 6px;">
+            <span style="font:600 14px/1 'JetBrains Mono',monospace; color:#fff;">9:42</span>
+            <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:14px;"></i><i class="ti ti-wifi" style="font-size:14px;"></i><i class="ti ti-battery-3" style="font-size:16px;"></i></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 16px 12px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <i class="ti ti-chevron-left" style="font-size:23px; color:#fff;"></i>
+              <span style="width:9px; height:9px; border-radius:50%; background:#AFA9EC;"></span>
+              <p style="font:600 19px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0; letter-spacing:-0.01em; white-space:nowrap;">Bong Joon-ho</p>
+            </div>
+            <span style="display:flex; align-items:center; gap:5px; background:#4A1B0C; color:#F0997B; font:600 11px/1 'JetBrains Mono',monospace; padding:6px 9px; border-radius:6px;"><span style="width:5px; height:5px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span>
+          </div>
+
+          <div style="position:relative; flex:1; min-height:0; margin:0 12px; border-radius:16px; overflow:hidden; background:#1c2620;">
+            <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+            <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 70% 12%, rgba(175,169,236,0.26), transparent 58%);"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.74), transparent 52%);"></div>
+            <div style="position:absolute; top:0; left:0; right:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <p style="font:700 34px/0.95 'Schibsted Grotesk',sans-serif; color:rgba(255,255,255,0.16); margin:0; letter-spacing:-0.02em;">PARASITE</p>
+              <span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:rgba(255,255,255,0.5); margin-top:8px;">Video is playing</span>
+            </div>
+            <div style="position:absolute; left:13px; right:13px; bottom:11px;">
+              <div style="height:3px; background:rgba(255,255,255,0.22); border-radius:3px; overflow:hidden; margin-bottom:7px;"><div style="width:32%; height:100%; background:#AFA9EC;"></div></div>
+              <div style="display:flex; justify-content:space-between;"><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#cfcfd4;">42:18</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#9a9aa0;">2:12:00</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:15px 18px 9px;"><span style="font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:#6a6a70;">LIVE HALLS</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#5a5a60; display:flex; align-items:center; gap:4px;">swipe<i class="ti ti-arrow-right" style="font-size:12px;"></i></span></div>
+          <div style="display:flex; gap:13px; padding:0 16px 4px; overflow:hidden;">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:7px; flex:0 0 auto; width:62px;">
+              <div style="width:58px; height:58px; border-radius:50%; padding:2px; background:#AFA9EC; box-shadow:0 0 14px rgba(175,169,236,0.55);"><div style="width:100%; height:100%; border-radius:50%; background:#1c1a2a; position:relative; overflow:hidden;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 15%, rgba(175,169,236,0.5), transparent 62%);"></div><span style="position:absolute; bottom:5px; left:0; right:0; text-align:center; font:700 9px/1 'JetBrains Mono',monospace; color:#fff;">ON</span></div></div>
+              <span style="font:600 10px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; text-align:center; white-space:nowrap;">Bong Joon-ho</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:7px; flex:0 0 auto; width:62px;">
+              <div style="width:58px; height:58px; border-radius:50%; padding:2px; background:#2a2a2e;"><div style="width:100%; height:100%; border-radius:50%; background:#181a14; position:relative; overflow:hidden;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 15%, rgba(151,196,89,0.42), transparent 62%);"></div></div></div>
+              <span style="font:500 10px/1.1 'Schibsted Grotesk',sans-serif; color:#9a9aa0; text-align:center; white-space:nowrap;">A24</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:7px; flex:0 0 auto; width:62px;">
+              <div style="width:58px; height:58px; border-radius:50%; padding:2px; background:#2a2a2e;"><div style="width:100%; height:100%; border-radius:50%; background:#231915; position:relative; overflow:hidden;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 15%, rgba(240,153,123,0.42), transparent 62%);"></div></div></div>
+              <span style="font:500 10px/1.1 'Schibsted Grotesk',sans-serif; color:#9a9aa0; text-align:center; white-space:nowrap;">Pride Month</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:7px; flex:0 0 auto; width:62px;">
+              <div style="width:58px; height:58px; border-radius:50%; padding:2px; background:#2a2a2e;"><div style="width:100%; height:100%; border-radius:50%; background:#141b22; position:relative; overflow:hidden;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 15%, rgba(133,183,235,0.42), transparent 62%);"></div></div></div>
+              <span style="font:500 10px/1.1 'Schibsted Grotesk',sans-serif; color:#9a9aa0; text-align:center; white-space:nowrap;">Sci-Fi</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:7px; flex:0 0 auto; width:62px;">
+              <div style="width:58px; height:58px; border-radius:50%; padding:2px; background:#2a2a2e;"><div style="width:100%; height:100%; border-radius:50%; background:#231f12; position:relative; overflow:hidden;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 15%, rgba(250,199,117,0.42), transparent 62%);"></div></div></div>
+              <span style="font:500 10px/1.1 'Schibsted Grotesk',sans-serif; color:#9a9aa0; text-align:center; white-space:nowrap;">Cannes</span>
+            </div>
+          </div>
+
+          <div style="height:1px; background:#1f1f23; margin:14px 16px 0;"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 16px 11px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#97C459,#5f8a2e); display:flex; align-items:center; justify-content:center; font:700 12px/1 'Schibsted Grotesk',sans-serif; color:#16241a;">JH</div>
+              <div><p style="font:600 14px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 3px;">@filmjunkie</p><span style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">Host</span></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:7px;">
+              <div style="display:flex;"><span style="width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,#AFA9EC,#7F77DD); border:2px solid #0b0b0d;"></span><span style="width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,#97C459,#5f8a2e); border:2px solid #0b0b0d; margin-left:-9px;"></span><span style="width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,#F0997B,#D85A30); border:2px solid #0b0b0d; margin-left:-9px;"></span></div>
+              <span style="font:600 13px/1 'JetBrains Mono',monospace; color:#AFA9EC;">+3.2k</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:9px; padding:0 16px;">
+            <div style="display:flex; gap:9px; align-items:flex-start;"><div style="width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#85B7EB,#378ADD); flex:0 0 auto;"></div><div style="background:#141418; border-radius:4px 13px 13px 13px; padding:8px 11px;"><span style="font:600 12px/1 'Schibsted Grotesk',sans-serif; color:#85B7EB;">@rafilms</span><p style="margin:4px 0 0; font:400 13px/1.3 'Schibsted Grotesk',sans-serif; color:#d4d4d8;">this scene is so chilling… 🎬</p></div></div>
+            <div style="display:flex; gap:9px; align-items:flex-start;"><div style="width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#97C459,#5f8a2e); flex:0 0 auto;"></div><div style="background:#141418; border-radius:4px 13px 13px 13px; padding:8px 11px;"><span style="font:600 12px/1 'Schibsted Grotesk',sans-serif; color:#97C459;">@moviemia</span><p style="margin:4px 0 0; font:400 13px/1.3 'Schibsted Grotesk',sans-serif; color:#d4d4d8;">first time watching, already hooked</p></div></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; margin:13px 16px 0; background:#141418; border:1px solid #2a2a2e; border-radius:24px; padding:8px 8px 8px 16px;">
+            <span style="flex:1; font:400 14px/1 'Schibsted Grotesk',sans-serif; color:#6a6a70;">Type a message…</span>
+            <div style="width:38px; height:38px; border-radius:50%; background:#97C459; display:flex; align-items:center; justify-content:center; flex:0 0 auto;"><i class="ti ti-send" style="font-size:17px; color:#0b0b0d;"></i></div>
+          </div>
+          <div style="display:flex; justify-content:center; padding:14px 0 9px;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+        </div>
+        <p style="font:400 13px/1.5 'Schibsted Grotesk',sans-serif; color:#55555d; margin:2px 0 0;">A live "channel strip" of every hall on air right now sits between the video and the chat. Tap a ring to switch instantly — explicit, glanceable, one thumb.</p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px; max-width:360px;">
+        <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION C · Switch Hall Modal</div>
+        <div style="width:360px; height:780px; display:flex; flex-direction:column; background:#0b0b0d; border-radius:40px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+
+          <div style="position:relative; flex:0 0 auto; height:132px; background:#1c2620; overflow:hidden;">
+            <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+            <div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 70% 10%, rgba(175,169,236,0.22), transparent 58%);"></div>
+            <div style="position:absolute; inset:0; background:rgba(8,8,11,0.64);"></div>
+            <div style="position:absolute; top:13px; left:18px; right:18px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font:600 14px/1 'JetBrains Mono',monospace; color:#fff;">9:42</span>
+              <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:14px;"></i><i class="ti ti-wifi" style="font-size:14px;"></i><i class="ti ti-battery-3" style="font-size:16px;"></i></div>
+            </div>
+            <div style="position:absolute; top:48px; left:18px; right:18px; display:flex; align-items:center; justify-content:space-between;">
+              <span style="display:flex; align-items:center; gap:7px; white-space:nowrap; font:600 13px/1 'Schibsted Grotesk',sans-serif; color:#cfcfd4;"><span style="width:7px; height:7px; border-radius:50%; background:#AFA9EC;"></span>Bong Joon-ho <span style="font:400 12px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">· still playing</span></span>
+              <span style="display:flex; align-items:center; gap:4px; font:500 11px/1 'JetBrains Mono',monospace; color:#9a9aa0;"><i class="ti ti-eye" style="font-size:12px;"></i>3.2k</span>
+            </div>
+          </div>
+
+          <div style="margin-top:-22px; flex:1; min-height:0; position:relative; z-index:1; background:#0d0d10; border-radius:24px 24px 0 0; border-top:1px solid #2a2a30; box-shadow:0 -16px 36px -16px rgba(0,0,0,0.95); padding:11px 16px 16px; display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:center; margin-bottom:14px;"><span style="width:38px; height:5px; border-radius:3px; background:#34343a;"></span></div>
+            <span style="font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:0.18em; color:#7a7a80;">SWITCH HALL</span>
+            <h3 style="font:700 23px/1.1 'Schibsted Grotesk',sans-serif; color:#fff; margin:8px 0 17px; letter-spacing:-0.01em;">Browse Other Halls</h3>
+
+            <div style="flex:1; min-height:0; display:flex; flex-direction:column; gap:11px;">
+              <div style="border:1.5px solid #AFA9EC; border-radius:18px; padding:13px 14px; background:rgba(175,169,236,0.07); box-shadow:0 0 18px -5px rgba(175,169,236,0.55);">
+                <span style="font:700 10px/1 'JetBrains Mono',monospace; letter-spacing:0.14em; color:#AFA9EC;">CURRENTLY WATCHING</span>
+                <div style="display:flex; align-items:center; gap:13px; margin-top:11px;">
+                  <div style="width:52px; height:52px; border-radius:13px; background:#1c1a2a; position:relative; overflow:hidden; flex:0 0 auto;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(175,169,236,0.5), transparent 62%);"></div></div>
+                  <div style="flex:1; min-width:0;"><p style="font:700 18px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 5px; letter-spacing:-0.01em;">Bong Joon-ho</p><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">Parasite · 42:18</span></div>
+                  <span style="font:700 18px/1 'Schibsted Grotesk',sans-serif; color:#AFA9EC; flex:0 0 auto;">3.2k</span>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:13px; background:#141418; border:1px solid #26262a; border-radius:16px; padding:12px 14px;">
+                <div style="width:52px; height:52px; border-radius:13px; background:#181a14; position:relative; overflow:hidden; flex:0 0 auto;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(151,196,89,0.42), transparent 62%);"></div></div>
+                <div style="flex:1; min-width:0;"><p style="font:600 17px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 5px;">A24 Collection</p><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">Lady Bird · 1h 02m in</span></div>
+                <div style="text-align:right; flex:0 0 auto;"><span style="font:700 16px/1 'Schibsted Grotesk',sans-serif; color:#97C459;">876</span><div style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#7a7a80; margin-top:5px;">Watching</div></div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:13px; background:#141418; border:1px solid #26262a; border-radius:16px; padding:12px 14px;">
+                <div style="width:52px; height:52px; border-radius:13px; background:#231915; position:relative; overflow:hidden; flex:0 0 auto;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(240,153,123,0.42), transparent 62%);"></div></div>
+                <div style="flex:1; min-width:0;"><p style="font:600 17px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 5px;">Pride Month</p><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">Moonlight · 23m in</span></div>
+                <div style="text-align:right; flex:0 0 auto;"><span style="font:700 16px/1 'Schibsted Grotesk',sans-serif; color:#F0997B;">1.4k</span><div style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#7a7a80; margin-top:5px;">Watching</div></div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:13px; background:#141418; border:1px solid #26262a; border-radius:16px; padding:12px 14px;">
+                <div style="width:52px; height:52px; border-radius:13px; background:#141b22; position:relative; overflow:hidden; flex:0 0 auto;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(133,183,235,0.42), transparent 62%);"></div></div>
+                <div style="flex:1; min-width:0;"><p style="font:600 17px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 5px;">Cosmic Sci-Fi</p><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">Arrival · 55m in</span></div>
+                <div style="text-align:right; flex:0 0 auto;"><span style="font:700 16px/1 'Schibsted Grotesk',sans-serif; color:#85B7EB;">2.0k</span><div style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#7a7a80; margin-top:5px;">Watching</div></div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:13px; background:#141418; border:1px solid #26262a; border-radius:16px; padding:12px 14px;">
+                <div style="width:52px; height:52px; border-radius:13px; background:#231f12; position:relative; overflow:hidden; flex:0 0 auto;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(250,199,117,0.42), transparent 62%);"></div></div>
+                <div style="flex:1; min-width:0;"><p style="font:600 17px/1 'Schibsted Grotesk',sans-serif; color:#fff; margin:0 0 5px;">Cannes Winners</p><span style="font:400 13px/1 'Schibsted Grotesk',sans-serif; color:#8a8a8e;">Anatomy of a Fall · Starting soon</span></div>
+                <div style="text-align:right; flex:0 0 auto;"><span style="font:700 16px/1 'Schibsted Grotesk',sans-serif; color:#FAC775;">532</span><div style="font:400 11px/1 'Schibsted Grotesk',sans-serif; color:#7a7a80; margin-top:5px;">Reserved</div></div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:center; padding-top:14px; flex:0 0 auto;"><span style="width:110px; height:4px; border-radius:3px; background:#3a3a40;"></span></div>
+          </div>
+        </div>
+        <p style="font:400 13px/1.5 'Schibsted Grotesk',sans-serif; color:#55555d; margin:2px 0 0;">A full "Switch Hall" sheet slides up over the dimmed room — every hall as a rich row with what's playing, time elapsed, and live/reserved counts. Best when people want to scan the details before they commit.</p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px; max-width:360px;">
+        <div style="font:500 13px/1 'JetBrains Mono',monospace; letter-spacing:0.04em; color:#3a3a42;">OPTION D · Mini Guide</div>
+        <div style="width:360px; height:780px; display:flex; flex-direction:column; background:#0b0b0d; border-radius:40px; overflow:hidden; border:1px solid #26262a; box-shadow:0 26px 54px -20px rgba(20,20,32,0.45);">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:13px 18px 8px;">
+            <span style="font:600 14px/1 'JetBrains Mono',monospace; color:#fff;">9:42</span>
+            <div style="display:flex; gap:7px; color:#fff; align-items:center;"><i class="ti ti-signal-4g" style="font-size:14px;"></i><i class="ti ti-wifi" style="font-size:14px;"></i><i class="ti ti-battery-3" style="font-size:16px;"></i></div>
+          </div>
+
+          <div style="position:relative; flex:1; min-height:0; margin:0 12px 0; border-radius:16px; overflow:hidden; background:#1c2620;">
+            <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);"></div>
+            <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 70% 12%, rgba(175,169,236,0.26), transparent 58%);"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.62), transparent 55%);"></div>
+            <div style="position:absolute; top:11px; left:12px; right:12px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="display:flex; align-items:center; gap:7px; white-space:nowrap; font:600 13px/1 'Schibsted Grotesk',sans-serif; color:#fff;"><span style="width:8px; height:8px; border-radius:50%; background:#AFA9EC;"></span>Bong Joon-ho<span style="display:flex; align-items:center; gap:4px; background:#4A1B0C; color:#F0997B; font:700 9px/1 'JetBrains Mono',monospace; padding:3px 6px; border-radius:5px;"><span style="width:4px; height:4px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE</span></span>
+              <span style="display:flex; align-items:center; gap:4px; font:500 11px/1 'JetBrains Mono',monospace; color:#fff;"><i class="ti ti-eye" style="font-size:12px;"></i>3,218</span>
+            </div>
+            <p style="position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font:700 28px/0.95 'Schibsted Grotesk',sans-serif; color:rgba(255,255,255,0.16); margin:0; letter-spacing:-0.02em;">PARASITE</p>
+            <div style="position:absolute; left:13px; right:13px; bottom:9px;"><div style="height:3px; background:rgba(255,255,255,0.22); border-radius:3px; overflow:hidden;"><div style="width:32%; height:100%; background:#AFA9EC;"></div></div></div>
+          </div>
+
+          <div style="margin:13px 8px 0; background:#0e0e11; border:1px solid #26262a; border-radius:20px 20px 0 0; padding:12px 12px 14px; box-shadow:0 -12px 30px -18px rgba(0,0,0,0.9);">
+            <div style="display:flex; justify-content:center; margin-bottom:11px;"><span style="width:38px; height:4px; border-radius:3px; background:#34343a;"></span></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:0 4px 12px;"><span style="display:flex; align-items:center; gap:7px; font:600 12px/1 'JetBrains Mono',monospace; letter-spacing:0.1em; color:#fff;"><span style="width:7px; height:7px; border-radius:50%; background:#F0997B; animation:livepulse 1.6s infinite;"></span>LIVE NOW</span><span style="font:500 11px/1 'JetBrains Mono',monospace; color:#6a6a70;">5 halls on air</span></div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+              <div style="background:#15131d; border:1.5px solid #AFA9EC; border-radius:13px; overflow:hidden; box-shadow:0 0 14px -4px rgba(175,169,236,0.5);">
+                <div style="position:relative; height:62px; background:#1c1a2a;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(175,169,236,0.45), transparent 62%);"></div><span style="position:absolute; top:7px; left:7px; font:700 8px/1 'JetBrains Mono',monospace; color:#16143a; background:#AFA9EC; padding:3px 5px; border-radius:4px;">WATCHING</span></div>
+                <div style="padding:8px 9px 9px;"><span style="font:600 12px/1 'Schibsted Grotesk',sans-serif; color:#AFA9EC;">Bong Joon-ho</span><p style="margin:4px 0 0; font:600 13px/1.15 'Schibsted Grotesk',sans-serif; color:#fff;">Parasite</p><span style="font:400 10px/1 'JetBrains Mono',monospace; color:#7a7a80; display:flex; align-items:center; gap:3px; margin-top:5px;"><i class="ti ti-eye" style="font-size:10px;"></i>3.2k</span></div>
+              </div>
+              <div style="background:#141418; border:1px solid #26262a; border-radius:13px; overflow:hidden;">
+                <div style="position:relative; height:62px; background:#181a14;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(151,196,89,0.4), transparent 62%);"></div><span style="position:absolute; top:7px; left:7px; display:flex; align-items:center; gap:3px; font:700 8px/1 'JetBrains Mono',monospace; color:#F0997B; background:#4A1B0C; padding:3px 5px; border-radius:4px;"><span style="width:3px; height:3px; border-radius:50%; background:#F0997B;"></span>LIVE</span></div>
+                <div style="padding:8px 9px 9px;"><span style="font:600 12px/1 'Schibsted Grotesk',sans-serif; color:#97C459;">A24 Collection</span><p style="margin:4px 0 0; font:600 13px/1.15 'Schibsted Grotesk',sans-serif; color:#fff;">Lady Bird</p><span style="font:400 10px/1 'JetBrains Mono',monospace; color:#7a7a80; display:flex; align-items:center; gap:3px; margin-top:5px;"><i class="ti ti-eye" style="font-size:10px;"></i>876</span></div>
+              </div>
+              <div style="background:#141418; border:1px solid #26262a; border-radius:13px; overflow:hidden;">
+                <div style="position:relative; height:62px; background:#231915;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(240,153,123,0.4), transparent 62%);"></div><span style="position:absolute; top:7px; left:7px; display:flex; align-items:center; gap:3px; font:700 8px/1 'JetBrains Mono',monospace; color:#F0997B; background:#4A1B0C; padding:3px 5px; border-radius:4px;"><span style="width:3px; height:3px; border-radius:50%; background:#F0997B;"></span>LIVE</span></div>
+                <div style="padding:8px 9px 9px;"><span style="font:600 12px/1 'Schibsted Grotesk',sans-serif; color:#F0997B;">Pride Month</span><p style="margin:4px 0 0; font:600 13px/1.15 'Schibsted Grotesk',sans-serif; color:#fff;">Moonlight</p><span style="font:400 10px/1 'JetBrains Mono',monospace; color:#7a7a80; display:flex; align-items:center; gap:3px; margin-top:5px;"><i class="ti ti-eye" style="font-size:10px;"></i>1.4k</span></div>
+              </div>
+              <div style="background:#141418; border:1px solid #26262a; border-radius:13px; overflow:hidden;">
+                <div style="position:relative; height:62px; background:#141b22;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(133,183,235,0.4), transparent 62%);"></div><span style="position:absolute; top:7px; left:7px; display:flex; align-items:center; gap:3px; font:700 8px/1 'JetBrains Mono',monospace; color:#F0997B; background:#4A1B0C; padding:3px 5px; border-radius:4px;"><span style="width:3px; height:3px; border-radius:50%; background:#F0997B;"></span>LIVE</span></div>
+                <div style="padding:8px 9px 9px;"><span style="font:600 12px/1 'Schibsted Grotesk',sans-serif; color:#85B7EB;">Cosmic Sci-Fi</span><p style="margin:4px 0 0; font:600 13px/1.15 'Schibsted Grotesk',sans-serif; color:#fff;">Arrival</p><span style="font:400 10px/1 'JetBrains Mono',monospace; color:#7a7a80; display:flex; align-items:center; gap:3px; margin-top:5px;"><i class="ti ti-eye" style="font-size:10px;"></i>2.0k</span></div>
+              </div>
+              <div style="grid-column:1 / -1; display:flex; align-items:center; gap:12px; background:#141418; border:1px solid #26262a; border-radius:13px; padding:9px 11px;">
+                <div style="width:46px; height:46px; border-radius:9px; background:#231f12; position:relative; overflow:hidden; flex:0 0 auto;"><div style="position:absolute; inset:0; background:radial-gradient(120% 90% at 65% 12%, rgba(250,199,117,0.42), transparent 62%);"></div></div>
+                <div style="flex:1; min-width:0;"><span style="font:600 12px/1 'Schibsted Grotesk',sans-serif; color:#FAC775;">Cannes Winners</span><p style="margin:4px 0 0; font:600 14px/1.15 'Schibsted Grotesk',sans-serif; color:#fff;">Anatomy of a Fall</p></div>
+                <div style="text-align:right; flex:0 0 auto;"><span style="font:700 13px/1 'JetBrains Mono',monospace; color:#FAC775;">532</span><div style="font:400 10px/1 'JetBrains Mono',monospace; color:#7a7a80; margin-top:4px;">Reserved</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="font:400 13px/1.5 'Schibsted Grotesk',sans-serif; color:#55555d; margin:2px 0 0;">Pull up a "Live Now" sheet over the shrunken player — a card grid of every hall on air. Browse without leaving the room; your current hall is ringed and tagged "Watching."</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tab: 'browse' };
+  tabStyle(active) {
+    return {
+      font: "600 14px/1 'Schibsted Grotesk', sans-serif",
+      color: active ? '#fff' : '#55555d',
+      background: active ? '#16161a' : 'transparent',
+      border: 'none',
+      padding: '10px 20px',
+      borderRadius: '11px',
+      cursor: 'pointer',
+      whiteSpace: 'nowrap',
+    };
+  }
+  renderVals() {
+    const t = this.state.tab;
+    return {
+      selectBrowse: () => this.setState({ tab: 'browse' }),
+      selectDetail: () => this.setState({ tab: 'detail' }),
+      selectLive: () => this.setState({ tab: 'live' }),
+      browseTabStyle: this.tabStyle(t === 'browse'),
+      detailTabStyle: this.tabStyle(t === 'detail'),
+      liveTabStyle: this.tabStyle(t === 'live'),
+      browseWrapStyle: { maxWidth: '1000px', margin: '0 auto', display: t === 'browse' ? 'flex' : 'none', flexDirection: 'column', gap: '64px' },
+      detailWrapStyle: { maxWidth: '1000px', margin: '0 auto', display: t === 'detail' ? 'block' : 'none' },
+      liveWrapStyle: { maxWidth: '1000px', margin: '0 auto', display: t === 'live' ? 'block' : 'none' },
+    };
+  }
+}
+</script>
+</body>
+</html>
